@@ -12,3 +12,13 @@
 - Automatización administrativa y seguimiento comercial.
 
 Este criterio sustituye la aprobación anterior del prorrateo de la última mensualidad. Pendiente adaptar motor de facturación y borradores legales, verificar pruebas y completar revisión jurídica y datos fiscales. No autoriza publicación, cobros ni lanzamiento.
+## Pagos y soporte — aprobación adicional
+
+- Instalación y primera mensualidad proporcional abonadas antes de activar el servicio.
+- Mensualidades posteriores: pago del día 1 al 5 de cada mes.
+- Aviso de impago el día 6.
+- Posible suspensión desde el día 10, previo aviso y verificación del impago.
+- Soporte técnico incluido en la mensualidad.
+- Renovación mensual automática expresamente pactada, sin permanencia.
+- No modificar las condiciones de baja aprobadas.
+- Pendiente de implementación técnica y revisión jurídica. No autoriza comunicaciones externas, cobros reales ni apertura comercial.
