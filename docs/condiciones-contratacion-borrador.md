@@ -21,7 +21,7 @@ OfficeAI prestará el servicio acordado, protegerá los accesos y gestionará in
 Formalizar el acuerdo de encargo del tratamiento cuando OfficeAI trate datos por cuenta del cliente. Definir accesos, subencargados, seguridad, incidentes, devolución y supresión. Mantener confidencialidad y limitar uso de datos a las finalidades autorizadas.
 
 ## 7. Duración, renovación y baja
-Sin permanencia obligatoria. La baja requiere 30 días de preaviso. La renovación y liquidación de periodos parciales se concretarán en el anexo antes de contratar. Definir exportación y eliminación de datos al finalizar.
+Sin permanencia obligatoria. La baja requiere 30 días de preaviso. La última mensualidad se prorrateará por los días de servicio hasta la fecha efectiva de baja. La renovación y liquidación de anticipos se concretarán en el anexo antes de contratar. Definir exportación y eliminación de datos al finalizar.
 
 ## 8. Incidencias y responsabilidad
 Definir canal de soporte y procedimiento de reclamaciones. No excluir responsabilidades legalmente irrenunciables. Límites, garantías y remedios por incumplimiento pendientes de revisión jurídica y aprobación.
