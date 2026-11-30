@@ -1,0 +1,24 @@
+# Suscripciones, renovación y cancelación — OfficeAI
+
+**Borrador interno B2B. Pendiente de aprobación comercial y revisión jurídica.**
+
+## Alta y mensualidad
+El presupuesto aceptado especificará el coste de implantación, cuota recurrente, impuestos, alcance y fecha de inicio. No se realizará ningún cargo por la mera creación de un presupuesto o contrato en borrador.
+
+## Duración y renovación
+La duración inicial, periodicidad, fecha de renovación y eventual renovación automática deberán figurar expresamente en el contrato aceptado. Propuesta pendiente de aprobación: mensualidad sin permanencia mínima y renovación mensual.
+
+## Cancelación
+El cliente podrá solicitar la baja mediante el canal de contacto contractual, cuya dirección queda pendiente. OfficeAI registrará la solicitud y comunicará por escrito la fecha efectiva y las consecuencias económicas. Propuesta pendiente de aprobación: baja al final del periodo mensual contratado, sin penalización de permanencia. No aplicar cargos por periodos posteriores a la fecha efectiva de baja; resolver expresamente los periodos parciales y pagos anticipados.
+
+## Impagos y suspensión
+Comunicar el impago y ofrecer un plazo de subsanación previamente pactado antes de suspender el servicio, salvo causa legal o de seguridad que justifique otra actuación. Plazos, reactivación y eventuales intereses pendientes de aprobación. No automatizar cargos o penalizaciones no aceptados.
+
+## Cambios de precio y servicio
+Informar previamente de cambios y obtener aceptación cuando corresponda. No modificar retroactivamente importes aceptados ni aplicar nuevas condiciones sin base contractual.
+
+## Datos al finalizar
+Definir un plazo de exportación, devolución o supresión de datos conforme al contrato de encargo del tratamiento, incluyendo excepciones legales de conservación. Revocar accesos e integraciones al terminar el servicio según procedimiento aprobado.
+
+## Control previo al lanzamiento
+Confirmar identidad del prestador, canal de bajas, fechas de vencimiento, preaviso, tratamiento de pagos anticipados, política de devoluciones, soporte y conservación de datos. Verificar coherencia con el sistema de contratos, cancelaciones y facturación. Conservar evidencia de aceptación de la versión aplicable. Este borrador no autoriza cobros ni activación comercial.
