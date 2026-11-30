@@ -18,13 +18,16 @@ Estado: prelanzamiento. No autoriza captación, cobros ni comunicaciones externa
 
 - Confirmación manual de pago inicial integrada en contratos y Supabase; prueba transaccional superada: bloqueo sin pago, confirmación, activación posterior y registro de evidencia. Datos temporales revertidos. No equivale a verificación bancaria.
 
+- Primera mensualidad registrada como pagada al activar el contrato: prueba transaccional de importe proporcional y ausencia de duplicados superada.
+- Referencia interna del pago e identificador del administrador restringidos; permisos verificados y consultas principales revisadas estáticamente.
+
 ## Pendientes técnicos
 - Comprobar visualmente el botón de confirmación de pago inicial y su bloqueo de activación en navegador.
 - Validar páginas legales y enlaces en navegador móvil y escritorio, y comprobar visualmente contratos, finanzas y portal cliente con los últimos cambios.
 - Confirmar inventario efectivo de almacenamiento, proveedores, transferencias y conservación.
 - Verificar evidencia y versión de aceptación contractual definitiva.
 - Verificar configuración definitiva de WhatsApp antes de habilitar comunicaciones.
-- Revisar diferencias entre main y legal-prelaunch antes de integrar.
+- Integrar legal-prelaunch únicamente tras aprobación jurídica; diferencias de los archivos compartidos ya verificadas.
 
 ## Decisiones del titular
 - Forma jurídica, identificación fiscal y correo de contacto.
