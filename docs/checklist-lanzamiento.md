@@ -12,7 +12,10 @@ Estado: prelanzamiento. No autoriza captación, cobros ni comunicaciones externa
 - Motor de facturación actualizado y siete comprobaciones de integración superadas con rollback de datos temporales.
 - Borradores y páginas legales de contratación y suscripción sincronizados; panel de contratos, portal cliente y finanzas actualizados en main.
 
+- Vencimiento ordinario día 5 y avisos internos de impago incorporados al panel; condiciones generales y suscripciones sincronizadas con la aprobación comercial.
+
 ## Pendientes técnicos
+- Validar en Supabase vencimientos ordinarios y confirmación de pago inicial antes de activar; evitar marcar como morosas las altas posteriores al día 5. No rehacer el módulo existente.
 - Validar páginas legales y enlaces en navegador móvil y escritorio, y comprobar visualmente contratos, finanzas y portal cliente con los últimos cambios.
 - Confirmar inventario efectivo de almacenamiento, proveedores, transferencias y conservación.
 - Verificar evidencia y versión de aceptación contractual definitiva.
@@ -21,7 +24,7 @@ Estado: prelanzamiento. No autoriza captación, cobros ni comunicaciones externa
 
 ## Decisiones del titular
 - Forma jurídica, identificación fiscal y correo de contacto.
-- Concretar vencimientos, renovación y soporte; las reglas de alta y baja ya están aprobadas.
+- Concretar medios de pago, canal de soporte y reactivación tras impago; vencimientos, renovación y soporte incluido ya aprobados.
 - Aprobar documentación definitiva tras revisión jurídica.
 - Autorizar explícitamente publicación y apertura comercial.
 
