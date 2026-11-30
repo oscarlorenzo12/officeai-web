@@ -12,3 +12,10 @@ Revisión estática de ventas.html, admin.html, recepcion-cliente.html, officeai
 No se ha verificado proveedor de IA efectivo en backend. No afirmar que existe o no existe tratamiento externo de IA hasta inspeccionar las funciones correspondientes. No se han comprobado contratos de proveedores ni mecanismos de transferencias internacionales. Clasificar cada proveedor según tratamiento real; no todos son necesariamente subencargados.
 
 Antes de lanzar: confirmar inventario completo, región, categorías de datos, finalidad, roles, contratos, subencargados, transferencias y plazos de conservación. Incorporar resultados al anexo del acuerdo de tratamiento. No activar integraciones ni contratar servicios por esta revisión.
+
+## Verificación del backend — 30/11/2026
+Proyecto OfficeAI activo y saludable, región eu-west-1, PostgreSQL 17, 14 funciones Edge activas. La región no acredita residencia exclusiva de todos los tratamientos.
+- officeai-assistant-ai contiene una llamada fetch a api.openai.com: incluir OpenAI como proveedor potencial y verificar activación, contrato, datos y transferencias antes de uso comercial. No se ha invocado.
+- officeai-whatsapp-send contiene una llamada fetch a graph.facebook.com: confirma integración Meta en código desplegado. No se ha enviado mensaje.
+- officeai-assistant-free, officeai-job-worker y officeai-reception-public no presentan llamadas fetch explícitas en el código inspeccionado. Esto no excluye llamadas mediante SDK o RPC.
+Pendientes: contratos de proveedores, retención, copias, ubicación efectiva de servicios externos y configuración de credenciales. No se han leído valores de secretos ni modificado el backend.
