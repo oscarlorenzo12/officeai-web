@@ -7,17 +7,21 @@ Estado: prelanzamiento. No autoriza captación, cobros ni comunicaciones externa
 - Seis plantillas HTML y enlaces comerciales en legal-prelaunch.
 - Registro manual existente de aceptación de presupuestos y contratos; referencia de versión propuesta en legal-prelaunch.
 
+- Registros de prueba autorizados retirados; instancia ajena eliminada y canal de prueba vinculado a OfficeAI Demo.
+- Condiciones de alta y baja aprobadas: primera cuota proporcional, siguientes completas, baja al finalizar el mes siguiente con preaviso de 30 días; sin devolución voluntaria salvo obligación legal.
+- Motor de facturación actualizado y siete comprobaciones de integración superadas con rollback de datos temporales.
+- Borradores y páginas legales de contratación y suscripción sincronizados; panel de contratos, portal cliente y finanzas actualizados en main.
+
 ## Pendientes técnicos
-- Validar páginas legales y enlaces en navegador móvil y escritorio.
+- Validar páginas legales y enlaces en navegador móvil y escritorio, y comprobar visualmente contratos, finanzas y portal cliente con los últimos cambios.
 - Confirmar inventario efectivo de almacenamiento, proveedores, transferencias y conservación.
 - Verificar evidencia y versión de aceptación contractual definitiva.
-- Identificar y retirar exclusivamente registros de prueba con autorización expresa.
 - Verificar configuración definitiva de WhatsApp antes de habilitar comunicaciones.
 - Revisar diferencias entre main y legal-prelaunch antes de integrar.
 
 ## Decisiones del titular
 - Forma jurídica, identificación fiscal y correo de contacto.
-- Aprobar condiciones comerciales, vencimientos, renovación, bajas y soporte.
+- Concretar vencimientos, renovación y soporte; las reglas de alta y baja ya están aprobadas.
 - Aprobar documentación definitiva tras revisión jurídica.
 - Autorizar explícitamente publicación y apertura comercial.
 
