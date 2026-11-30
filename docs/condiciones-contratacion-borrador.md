@@ -12,7 +12,7 @@ El presupuesto identifica servicios, alcance, precio de alta, mensualidad, impue
 El alcance se limita a las funcionalidades contratadas y descritas en el presupuesto. La recepción virtual registra solicitudes pendientes de revisión; no garantiza citas ni reservas confirmadas automáticamente. Las respuestas automatizadas pueden requerir supervisión humana. No prometer disponibilidad, tiempos de respuesta o niveles de servicio no acordados.
 
 ## 4. Precio y facturación
-Aplicar exclusivamente los importes de alta y mensualidad aceptados, con desglose de impuestos y fechas de devengo y pago. No aplicar cargos adicionales ni cambios unilaterales sin fundamento contractual y comunicación correspondiente. Medios de pago y vencimientos pendientes de aprobación.
+Aplicar exclusivamente los importes de alta y mensualidad aceptados, con desglose de impuestos y fechas de devengo y pago. La primera cuota se prorratea desde el día de activación inclusive hasta final de mes, por días naturales y redondeada a céntimos. No aplicar cargos adicionales ni cambios unilaterales sin fundamento contractual y comunicación correspondiente. Medios de pago y vencimientos pendientes de aprobación.
 
 ## 5. Obligaciones
 OfficeAI prestará el servicio acordado, protegerá los accesos y gestionará incidencias conforme a las condiciones definitivas. El cliente proporcionará información correcta, mantendrá credenciales seguras y utilizará el servicio lícitamente, con permisos y bases jurídicas para tratar datos y comunicarse con terceros.
@@ -21,7 +21,7 @@ OfficeAI prestará el servicio acordado, protegerá los accesos y gestionará in
 Formalizar el acuerdo de encargo del tratamiento cuando OfficeAI trate datos por cuenta del cliente. Definir accesos, subencargados, seguridad, incidentes, devolución y supresión. Mantener confidencialidad y limitar uso de datos a las finalidades autorizadas.
 
 ## 7. Duración, renovación y baja
-Sin permanencia obligatoria. La baja requiere 30 días de preaviso. La última mensualidad se prorrateará por los días de servicio hasta la fecha efectiva de baja. La renovación y liquidación de anticipos se concretarán en el anexo antes de contratar. Definir exportación y eliminación de datos al finalizar.
+Sin permanencia obligatoria. La baja requiere 30 días de preaviso. La baja surte efecto el primer día del segundo mes natural posterior a la solicitud; el servicio continúa hasta finalizar el mes siguiente. Las mensualidades posteriores al alta son íntegras. No hay prorrateo por baja ni devolución por cancelación voluntaria, salvo obligación legal. La renovación se concretará en el anexo antes de contratar. Definir exportación y eliminación de datos al finalizar.
 
 ## 8. Incidencias y responsabilidad
 Definir canal de soporte y procedimiento de reclamaciones. No excluir responsabilidades legalmente irrenunciables. Límites, garantías y remedios por incumplimiento pendientes de revisión jurídica y aprobación.
