@@ -14,8 +14,10 @@ Estado: prelanzamiento. No autoriza captación, cobros ni comunicaciones externa
 
 - Vencimiento ordinario día 5 y avisos internos de impago incorporados al panel; condiciones generales y suscripciones sincronizadas con la aprobación comercial.
 
+- Supabase: vencimiento inicial en fecha de alta y posteriores el día 5. Prueba de integración con alta el 16 de abril, cuota de 24,50 EUR, mayo de 49 EUR y reutilización del registro duplicado; datos temporales revertidos.
+
 ## Pendientes técnicos
-- Validar en Supabase vencimientos ordinarios y confirmación de pago inicial antes de activar; evitar marcar como morosas las altas posteriores al día 5. No rehacer el módulo existente.
+- Comprobar la confirmación del pago inicial antes de activar el contrato; la validación de vencimientos ya está superada. No rehacer el módulo existente.
 - Validar páginas legales y enlaces en navegador móvil y escritorio, y comprobar visualmente contratos, finanzas y portal cliente con los últimos cambios.
 - Confirmar inventario efectivo de almacenamiento, proveedores, transferencias y conservación.
 - Verificar evidencia y versión de aceptación contractual definitiva.
