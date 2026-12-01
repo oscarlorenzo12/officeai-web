@@ -1,0 +1,47 @@
+{
+  "environment": "test",
+  "currency": "eur",
+  "tax_behavior": "exclusive",
+  "services": [
+    {
+      "catalog_id": "7d0486cc-c14e-4148-a1ec-3de454abda24",
+      "product_id": "officeai_test_recepcion_basico",
+      "price_id": "price_1Uhg0nDP6GPM8gntUSCMahl5",
+      "monthly_cents": 4900,
+      "setup_cents": 4900
+    },
+    {
+      "catalog_id": "622c98d4-a1ee-42f9-9b32-60f1be3f7072",
+      "product_id": "officeai_test_recepcion_profesional",
+      "price_id": "price_1Uhg0sDP6GPM8gntOZsZDYRU",
+      "monthly_cents": 9900,
+      "setup_cents": 9900
+    },
+    {
+      "catalog_id": "0638f038-a40f-4d16-b011-b86962a1c83e",
+      "product_id": "officeai_test_consultas",
+      "price_id": "price_1Uhg0uDP6GPM8gntvuSucCw0",
+      "monthly_cents": 9900,
+      "setup_cents": 14900
+    },
+    {
+      "catalog_id": "64847561-3479-4ba3-b1ac-04ec052cc02a",
+      "product_id": "officeai_test_citas",
+      "price_id": "price_1Uhg0wDP6GPM8gntZ6cyimBs",
+      "monthly_cents": 12900,
+      "setup_cents": 14900
+    },
+    {
+      "catalog_id": "007271cb-2176-4e20-9011-517f0b025b78",
+      "product_id": "officeai_test_seguimiento",
+      "price_id": "price_1Uhg0xDP6GPM8gnt2oZ5iphb",
+      "monthly_cents": 8900,
+      "setup_cents": 9900
+    }
+  ],
+  "setup_prices": {
+    "4900": "price_1Uhg11DP6GPM8gntttXQAebv",
+    "9900": "price_1Uhg13DP6GPM8gntyGV77dC4",
+    "14900": "price_1Uhg15DP6GPM8gntXIPm7Ctw"
+  }
+}
