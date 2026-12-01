@@ -22,3 +22,6 @@ Este criterio sustituye la aprobación anterior del prorrateo de la última mens
 - Renovación mensual automática expresamente pactada, sin permanencia.
 - No modificar las condiciones de baja aprobadas.
 - Pendiente de implementación técnica y revisión jurídica. No autoriza comunicaciones externas, cobros reales ni apertura comercial.
+
+## Validez de ofertas
+Los presupuestos tienen una validez máxima de 30 días desde su aprobación interna. Transcurrido el plazo sin aceptación registrada, será necesario emitir una nueva oferta con las condiciones vigentes. Las ofertas aceptadas dentro del plazo conservan su validez contractual.
