@@ -23,7 +23,10 @@ Estado: prelanzamiento. No autoriza captación, cobros ni comunicaciones externa
 
 - Carga visual de administración, contratos, finanzas, facturación, recepción y portal cliente confirmada por el titular. Sin pruebas de nuevas operaciones reales.
 
+- Ofertas: validez de 30 días desde aprobación interna, bloqueo de aceptación vencida en Supabase, prueba aislada de 29/30 días superada, panel y documentación contractual actualizados.
+
 ## Pendientes técnicos
+- Validar visualmente la fecha de caducidad de ofertas y el estado vencido.
 - Comprobar visualmente el botón de confirmación de pago inicial y su bloqueo de activación en navegador.
 - Validar páginas legales y enlaces en navegador móvil y escritorio, .
 - Confirmar inventario efectivo de almacenamiento, proveedores, transferencias y conservación.
