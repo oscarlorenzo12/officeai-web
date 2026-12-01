@@ -21,9 +21,11 @@ Estado: prelanzamiento. No autoriza captación, cobros ni comunicaciones externa
 - Primera mensualidad registrada como pagada al activar el contrato: prueba transaccional de importe proporcional y ausencia de duplicados superada.
 - Referencia interna del pago e identificador del administrador restringidos; permisos verificados y consultas principales revisadas estáticamente.
 
+- Carga visual de administración, contratos, finanzas, facturación, recepción y portal cliente confirmada por el titular. Sin pruebas de nuevas operaciones reales.
+
 ## Pendientes técnicos
 - Comprobar visualmente el botón de confirmación de pago inicial y su bloqueo de activación en navegador.
-- Validar páginas legales y enlaces en navegador móvil y escritorio, y comprobar visualmente contratos, finanzas y portal cliente con los últimos cambios.
+- Validar páginas legales y enlaces en navegador móvil y escritorio, .
 - Confirmar inventario efectivo de almacenamiento, proveedores, transferencias y conservación.
 - Verificar evidencia y versión de aceptación contractual definitiva.
 - Verificar configuración definitiva de WhatsApp antes de habilitar comunicaciones.
