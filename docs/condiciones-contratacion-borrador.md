@@ -31,3 +31,6 @@ Definir licencia de uso del servicio, derechos sobre datos y contenidos del clie
 
 ## 10. Control previo al lanzamiento
 Completar identificación del prestador, impuestos, pagos, soporte, duración, cancelación, anexos de privacidad y tratamiento, jurisdicción aplicable y versión contractual. Revisar coherencia con el flujo de presupuestos y contratos y conservar evidencia de aceptación. No publicar ni activar contratación comercial con este borrador.
+
+## Validez de presupuestos
+Los presupuestos tienen una validez máxima de 30 días naturales desde su aprobación interna. Si no se registra la aceptación dentro del plazo, será necesaria una nueva oferta con las condiciones vigentes. Las ofertas aceptadas dentro del plazo conservan su validez.
