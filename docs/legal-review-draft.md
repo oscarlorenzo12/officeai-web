@@ -11,6 +11,17 @@ El presupuesto informa del alcance, alta, cuota mensual e impuestos; su aceptaci
 ## Privacidad
 Responsable: titular persona física que opera bajo el nombre comercial OfficeAI [nombre legal, NIF y domicilio pendientes]. Finalidades: gestionar consultas, presupuestos, contratos, prestación, soporte, facturación y seguridad. Bases jurídicas según finalidad: medidas precontractuales solicitadas, ejecución contractual, obligaciones legales e interés legítimo documentado; consentimiento cuando corresponda. No usar datos para publicidad sin base válida. Informar de destinatarios, proveedores efectivos, transferencias internacionales y garantías antes de publicar. Conservar durante el tiempo necesario y los plazos legales aplicables; concretar calendario. Derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad cuando procedan; contacto officeai.gestion@gmail.com y reclamación ante AEPD. No adoptar decisiones comerciales vinculantes exclusivamente automatizadas.
 
+## Inventario preliminar de proveedores (uso interno)
+| Proveedor | Función | Comprobación pendiente |
+|---|---|---|
+| Supabase | Base de datos, autenticación y funciones | Región, acuerdo de tratamiento, retención y subencargados |
+| GitHub | Repositorio y alojamiento web | Visibilidad del repositorio, registros y condiciones de tratamiento |
+| Vercel | Infraestructura de despliegue cuando corresponda | Proyectos activos, región y registros |
+| Meta | Integración WhatsApp cuando se habilite | Roles de tratamiento, destinatarios y transferencias |
+| Stripe | Integración de pagos en pruebas; sin cobros reales | Condiciones y roles antes de producción |
+
+No afirmar que todos los proveedores procesan datos de producción: verificar configuración y flujos efectivos. No introducir datos personales reales en repositorios, demos o pruebas. Para consultas de clientes propios, el titular actúa como responsable; para datos gestionados por instrucciones de negocios clientes, delimitar el papel de encargado mediante contrato. Documentar accesos, plazos de conservación, eliminación y gestión de incidentes antes de abrir recepción pública.
+
 ## Encargo de tratamiento
 Antes de tratar datos por cuenta de clientes, formalizar acuerdo conforme al artículo 28 RGPD: objeto, duración, finalidad, categorías, instrucciones, confidencialidad, seguridad, subencargados, asistencia en derechos e incidentes, devolución o supresión y auditoría. Inventariar proveedores y transferencias reales.
 
