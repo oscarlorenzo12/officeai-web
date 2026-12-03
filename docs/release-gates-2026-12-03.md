@@ -1,6 +1,7 @@
 # OfficeAI — cierre de beta privada (3 diciembre 2026)
 
 ## Pruebas superadas
+- Recuperación de contraseña en web publicada: correo, formulario, guardado y acceso confirmados por el titular el 3 de diciembre.
 - Flujo solicitud, presupuesto, aceptación, contrato y confirmación manual de pago.
 - Prorrateo por fecha de cobro, independiente de activación técnica; generación masiva comprobada: diciembre 51,10 EUR, enero 99 EUR, sin duplicados. Script docs/sql/payment-date-billing.sql verificado mediante rollback.
 - Borradores de alta y mensualidad; conversión vinculada comprobada en SQL reversible.
@@ -9,7 +10,6 @@
 
 ## Pendiente de beta privada
 - Verificar despliegue publicado de las correcciones de contratos.
-- Probar recuperación de contraseña con cuenta de prueba autorizada.
 - Probar conversión de borrador desde interfaz con servicio vinculado.
 - Confirmar configuración efectiva de captación pública y pagos; no activar cobros reales.
 
