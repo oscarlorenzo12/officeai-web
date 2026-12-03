@@ -14,8 +14,8 @@ Responsable: titular persona física que opera bajo el nombre comercial OfficeAI
 ## Inventario preliminar de proveedores (uso interno)
 | Proveedor | Función | Comprobación pendiente |
 |---|---|---|
-| Supabase | Base de datos, autenticación y funciones | Región, acuerdo de tratamiento, retención y subencargados |
-| GitHub | Repositorio y alojamiento web | Visibilidad del repositorio, registros y condiciones de tratamiento |
+| Supabase | Base de datos, autenticación y funciones | Región del proyecto comprobada: eu-west-1; verificar acuerdo de tratamiento aplicable, retención y subencargados |
+| GitHub | Repositorio y alojamiento web | Repositorio público, rama main; GitHub Pages registra IP de visitantes por seguridad según documentación oficial. Verificar condiciones de tratamiento y conservación |
 | Vercel | Infraestructura de despliegue cuando corresponda | Proyectos activos, región y registros |
 | Meta | Integración WhatsApp cuando se habilite | Roles de tratamiento, destinatarios y transferencias |
 | Stripe | Integración de pagos en pruebas; sin cobros reales | Condiciones y roles antes de producción |
@@ -30,7 +30,8 @@ La demo no confirma citas ni contratos. Evitar datos reales o sensibles en prueb
 
 ## Aprobación previa al lanzamiento
 - [x] Figura jurídica elegida: persona física, nombre comercial OfficeAI.
-- [ ] Identidad fiscal, domicilio y datos registrales cuando procedan.
+- [x] Ficha de emisor completa verificada en Supabase (España). Los valores no se copian al repositorio público.
+- [ ] Confirmar domicilio profesional apto para publicación y autorizar expresamente la publicación de los datos de identificación legal exigibles.
 - [x] Condiciones de baja, renovación y pausa documentadas conforme al calendario implementado.
 - [ ] Validación jurídica del preaviso y calendario de baja.
 - [ ] IVA, facturación y tratamiento de devoluciones conforme a ley.
