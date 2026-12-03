@@ -16,10 +16,10 @@ Delegado de protección de datos: [confirmar si procede y datos de contacto].
 Los datos exigidos para responder o contratar se identificarán en los formularios; sin ellos podrá no ser posible atender la solicitud.
 
 ## Destinatarios y transferencias
-Acceso limitado a personas autorizadas y proveedores necesarios. Identificar antes de publicar los proveedores efectivamente utilizados, roles, finalidades, ubicación y garantías de transferencias internacionales. Podrán comunicarse datos a autoridades cuando exista obligación legal. Inventario de trabajo: docs/legal-review-draft.md. [Completar lista verificada y mecanismo para obtener garantías.]
+Acceso limitado a personas autorizadas y proveedores necesarios. Para el sitio comercial y el sistema de gestión se han identificado GitHub Pages (alojamiento; registro de IP por seguridad) y Supabase (autenticación, base de datos y funciones; región del proyecto eu-west-1). La región no implica ausencia de transferencias internacionales: Supabase documenta transferencias a Estados Unidos y Singapur bajo cláusulas contractuales tipo incorporadas a su DPA. Verificar el acuerdo aplicable a la cuenta y las garantías efectivas antes de publicar. No incluir Meta, Stripe u otros servicios como destinatarios de consultas sin verificar su participación real. Podrán comunicarse datos a autoridades cuando exista obligación legal. Inventario de trabajo: docs/legal-review-draft.md. Fuentes verificadas: https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages y https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq . [Completar garantías aplicables y mecanismo para obtener copia.]
 
 ## Conservación
-Consultas: [plazo justificado].
+Consultas: criterio propuesto para aprobación: mientras se tramiten y durante un máximo de doce meses desde el cierre, salvo obligación legal, reclamación o relación contractual posterior. Implementar y comprobar el procedimiento de supresión antes de prometer este plazo.
 Contratos y soporte: durante la relación y los plazos necesarios para obligaciones y reclamaciones [concretar].
 Facturación: durante los plazos legales correspondientes [confirmar].
 Registros técnicos: [plazo justificado].
