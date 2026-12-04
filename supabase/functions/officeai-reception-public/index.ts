@@ -1,7 +1,11 @@
 import {createClient} from "npm:@supabase/supabase-js@2.57.0";
-const cors={"Access-Control-Allow-Origin":"https://oscarlorenzo12.github.io","Access-Control-Allow-Headers":"authorization,apikey,content-type,x-client-info","Access-Control-Allow-Methods":"POST,OPTIONS","Vary":"Origin"};
-const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,"Content-Type":"application/json","Cache-Control":"no-store"}});
+const baseCors={"Access-Control-Allow-Headers":"authorization,apikey,content-type,x-client-info","Access-Control-Allow-Methods":"POST,OPTIONS","Vary":"Origin"};
+
 Deno.serve(async(req)=>{
+ const origin=req.headers.get("origin")||"";
+ const cors={...baseCors,...(["https://oscarlorenzo12.github.io","https://officeai-web.netlify.app"].includes(origin)?{"Access-Control-Allow-Origin":origin}:{})};
+ const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,"Content-Type":"application/json","Cache-Control":"no-store"}});
+
 if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
 if(req.method!=="POST")return reply({error:"Método no permitido"},405);
 try{
