@@ -27,6 +27,11 @@ for (const name of entries) {
     if (!output.includes(endpoint)) throw new Error('Public legal notice endpoint missing');
     output = output.replace(endpoint, '/identificacion-legal.json');
   }
+  if (name === 'privacidad.html') {
+    const previousHosting = "El sitio se aloja en GitHub Pages, cuyo proveedor informa del registro de direcciones IP para seguridad.";
+    if (!output.includes(previousHosting)) throw new Error('Review privacy hosting statement before publishing');
+    output = output.replace(previousHosting, "El sitio se aloja en Netlify, proveedor de alojamiento y distribución web. El servicio puede tratar direcciones IP y otros datos técnicos para entregar el sitio y protegerlo. Consulta su <a href=\"https://www.netlify.com/privacy/\">política de privacidad</a>. Las garantías contractuales, transferencias y plazos de conservación aplicables a la cuenta están pendientes de revisión antes de abrir la captación comercial.");
+  }
   writeFileSync(join(dest, name), output);
   if (output.includes('oscarlorenzo12.github.io')) console.warn('Review remaining old-host reference: ' + name);
 }
