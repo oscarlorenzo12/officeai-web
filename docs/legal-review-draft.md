@@ -14,9 +14,9 @@ Responsable: titular persona física que opera bajo el nombre comercial OfficeAI
 ## Inventario preliminar de proveedores (uso interno)
 | Proveedor | Función | Comprobación pendiente |
 |---|---|---|
-| Supabase | Base de datos, autenticación y funciones | Región del proyecto comprobada: eu-west-1; verificar acuerdo de tratamiento aplicable, retención y subencargados |
-| GitHub | Repositorio y alojamiento web | Repositorio público, rama main; GitHub Pages registra IP de visitantes por seguridad según documentación oficial. Verificar condiciones de tratamiento y conservación |
-| Gmail (Google) | Correo de contacto | Verificar condiciones aplicables a la cuenta y garantías del tratamiento; no presumir DPA empresarial |
+| Supabase | Base de datos, autenticación y funciones | Región del proyecto comprobada: eu-west-1; DPA oficial integra las condiciones de servicio (https://supabase.com/legal/customer-resources/data-processing-addendum); confirmar cuenta, versión aplicable, retención y subencargados |
+| GitHub | Repositorio y alojamiento web | Repositorio público, rama main; GitHub Pages registra IP de visitantes por seguridad según documentación oficial. Verificar condiciones de tratamiento y conservación. GitHub Pages prohíbe alojamiento gratuito para explotar negocios en línea o SaaS comercial; mantener solo pruebas de prelanzamiento y migrar alojamiento antes de apertura (https://docs.github.com/es/site-policy/github-terms/github-terms-for-additional-products-and-features) |
+| Gmail (Google) | Correo de contacto | Google indica que Gmail de consumo no dispone de DPA; verificar modalidad de cuenta y rol antes de tratar datos por cuenta de clientes (https://support.google.com/policies/answer/9581826). No contratar planes de pago sin autorización. |
 | Vercel | Infraestructura de despliegue cuando corresponda | Proyectos activos, región y registros |
 | Meta | Integración WhatsApp cuando se habilite | Roles de tratamiento, destinatarios y transferencias |
 | Stripe | Integración de pagos en pruebas; sin cobros reales | Condiciones y roles antes de producción |
@@ -28,6 +28,9 @@ Antes de tratar datos por cuenta de clientes, formalizar acuerdo conforme al art
 
 ## Demo y cookies
 La demo no confirma citas ni contratos. Evitar datos reales o sensibles en pruebas. Informar del uso de asistentes automatizados y revisión humana. Inventariar cookies y almacenamiento local; solicitar consentimiento previo para tecnologías no necesarias cuando proceda.
+
+## Alojamiento comercial — preparación 4 diciembre 2026
+Alternativa inicial: Netlify Free permite expresamente proyectos comerciales dentro de sus límites (https://www.netlify.com/solutions/web-applications/). Conservar repositorio y Supabase; seleccionar URL definitiva y verificar límites sin facturación automática, revisar rutas absolutas, redirecciones Auth, orígenes CORS y webhooks de OfficeAI exclusivamente. Verificar despliegue y documentación legal antes de apertura. No cambiar producción ni activar gastos sin autorización. No trasladar DartVision One.
 
 ## Aprobación previa al lanzamiento
 - [x] Figura jurídica elegida: persona física, nombre comercial OfficeAI.
