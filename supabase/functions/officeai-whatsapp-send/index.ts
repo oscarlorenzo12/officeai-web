@@ -1,8 +1,12 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {createClient} from "npm:@supabase/supabase-js@2";
-const cors={"Access-Control-Allow-Origin":"https://oscarlorenzo12.github.io","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version","Access-Control-Allow-Methods":"POST, OPTIONS","Content-Type":"application/json"};
-const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:cors});
+const baseCors={"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version","Access-Control-Allow-Methods":"POST, OPTIONS","Content-Type":"application/json"};
+
 Deno.serve(async(req)=>{
+ const origin=req.headers.get("origin")||"";
+ const cors={...baseCors,"Vary":"Origin",...(["https://oscarlorenzo12.github.io","https://officeai-web.netlify.app"].includes(origin)?{"Access-Control-Allow-Origin":origin}:{})};
+ const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:cors});
+
  if(req.method==="OPTIONS")return new Response(null,{headers:cors});
  if(req.method!=="POST")return reply({error:"Método no permitido"},405);
  try{
