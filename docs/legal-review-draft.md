@@ -16,6 +16,7 @@ Responsable: titular persona física que opera bajo el nombre comercial OfficeAI
 |---|---|---|
 | Supabase | Base de datos, autenticación y funciones | Región del proyecto comprobada: eu-west-1; verificar acuerdo de tratamiento aplicable, retención y subencargados |
 | GitHub | Repositorio y alojamiento web | Repositorio público, rama main; GitHub Pages registra IP de visitantes por seguridad según documentación oficial. Verificar condiciones de tratamiento y conservación |
+| Gmail (Google) | Correo de contacto | Verificar condiciones aplicables a la cuenta y garantías del tratamiento; no presumir DPA empresarial |
 | Vercel | Infraestructura de despliegue cuando corresponda | Proyectos activos, región y registros |
 | Meta | Integración WhatsApp cuando se habilite | Roles de tratamiento, destinatarios y transferencias |
 | Stripe | Integración de pagos en pruebas; sin cobros reales | Condiciones y roles antes de producción |
@@ -31,10 +32,10 @@ La demo no confirma citas ni contratos. Evitar datos reales o sensibles en prueb
 ## Aprobación previa al lanzamiento
 - [x] Figura jurídica elegida: persona física, nombre comercial OfficeAI.
 - [x] Ficha de emisor completa verificada en Supabase (España). Los valores no se copian al repositorio público.
-- [ ] Confirmar domicilio profesional apto para publicación y autorizar expresamente la publicación de los datos de identificación legal exigibles.
+- [x] Titular autorizó publicar la identificación fiscal guardada; implementada mediante función independiente de solo lectura y página de aviso legal. No se han almacenado valores fiscales en GitHub. Pendiente comprobar visualización publicada.
 - [x] Condiciones de baja, renovación y pausa documentadas conforme al calendario implementado.
 - [ ] Validación jurídica del preaviso y calendario de baja.
 - [ ] IVA, facturación y tratamiento de devoluciones conforme a ley.
 - [ ] Inventario de proveedores, transferencias, conservación y cookies.
 - [ ] Acuerdo de encargo y revisión jurídica.
-- [ ] Aprobación expresa del titular antes de publicación, captación o cobros reales.
+- [ ] Aprobación del contenido definitivo para captación y autorización separada para apertura y cobros reales. La autorización de identificación legal no autoriza la captación.
