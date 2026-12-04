@@ -21,8 +21,14 @@ rmSync(dest, { recursive: true, force: true });
 mkdirSync(dest, { recursive: true });
 for (const name of entries) {
   const source = readFileSync(join(root, name), 'utf8');
-  const output = source.replaceAll(oldBase, base);
+  let output = source.replaceAll(oldBase, base);
+  if (name === 'aviso-legal.html') {
+    const endpoint = 'https://zzzodfhbwnpnwnmgjdyw.supabase.co/functions/v1/officeai-legal-identification';
+    if (!output.includes(endpoint)) throw new Error('Public legal notice endpoint missing');
+    output = output.replace(endpoint, '/identificacion-legal.json');
+  }
   writeFileSync(join(dest, name), output);
   if (output.includes('oscarlorenzo12.github.io')) console.warn('Review remaining old-host reference: ' + name);
 }
+writeFileSync(join(dest, '_redirects'), '/identificacion-legal.json https://zzzodfhbwnpnwnmgjdyw.supabase.co/functions/v1/officeai-legal-identification 200\n');
 console.log('Prepared ' + entries.length + ' HTML pages for ' + base + '; docs and backend source excluded.');
