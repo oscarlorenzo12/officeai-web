@@ -56,3 +56,10 @@ Intervenciones del titular si no se obtiene acceso de gestión: confirmar config
 - Legal: publicación e identificación verificadas por evidencia anterior del titular; garantías y aprobación jurídica/fiscal siguen pendientes antes de apertura.
 - Despliegue: respaldo privado verificado previamente; equivalencia con fuentes originales no acreditada. Pausa de despliegues según evidencia anterior; no forzar publicación ni recargar créditos.
 - Intervenciones restantes: evidencia HTTP de cierre por un medio seguro, acceso a fuentes originales si existen, confirmación de publicación cuando se reanuden despliegues, revisión jurídica/fiscal y autorización expresa de apertura. No repetir recuperación ni beta privada.
+
+## Reconciliación de fuentes — 14 diciembre 2026
+- Comparación directa GitHub/Supabase: recepción pública v14, Stripe checkout de prueba v3 (incluidos dos módulos compartidos), Stripe webhook de prueba v3, WhatsApp envío v13 y webhook v14 coinciden exactamente. Asistente v12 difería en CORS para Netlify y texto de supervisor; sincronizado desde versión activa en commit 4a0c41dcd884c161783d791cda3bf3346125b1a8 y verificado por lectura posterior. Seis funciones originales reconciliadas sin redesplegar. Las otras once cuentan con respaldo privado según evidencia anterior; no se acredita equivalencia con fuentes originales no localizadas.
+- Legal y Auth: mantener validaciones previas del titular; no repetir. Garantías y revisión jurídica/fiscal pendientes antes de apertura.
+- Compilación local: ejecución anterior reportó 31 páginas y 7 pruebas correctas; no se ha repetido en esta ejecución ni acreditado nuevo despliegue. Netlify sigue pendiente de reanudación según última evidencia disponible.
+- Captación y pagos manuales: conservar cierre y no activar cobros. Falta respuesta HTTP real desde Netlify.
+- Intervenciones imprescindibles restantes: facilitar medio seguro de prueba HTTP si no hay acceso remoto, confirmar publicación cuando Netlify reanude despliegues, localizar fuentes originales restantes si existen, revisión jurídica/fiscal y autorización expresa de apertura. Sin gastos ni cambios en producción.
