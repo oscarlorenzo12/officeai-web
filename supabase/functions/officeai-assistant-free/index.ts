@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 type State={intent?:"appointment"|"quote";step?:"service"|"date"|"contact"|"details";service?:string;date?:string;details?:string};
-const cors={"Access-Control-Allow-Origin":"https://oscarlorenzo12.github.io","Access-Control-Allow-Headers":"authorization,apikey,content-type,x-client-info,x-supabase-client-platform,x-supabase-client-platform-version,x-supabase-client-runtime,x-supabase-client-runtime-version","Access-Control-Allow-Methods":"POST,OPTIONS","Vary":"Origin"};
-const respond=(x:unknown,s=200)=>new Response(JSON.stringify(x),{status:s,headers:{...cors,"content-type":"application/json","cache-control":"no-store"}});
+const baseCors={"Access-Control-Allow-Headers":"authorization,apikey,content-type,x-client-info,x-supabase-client-platform,x-supabase-client-platform-version,x-supabase-client-runtime,x-supabase-client-runtime-version","Access-Control-Allow-Methods":"POST,OPTIONS","Vary":"Origin"};
+
 const norm=(x:string)=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function process(message:string,old:State={},business="el negocio",info:any={}){
  const state:State={};if(old&&typeof old==="object"){if(old.intent==="appointment"||old.intent==="quote")state.intent=old.intent;if(["service","date","contact","details"].includes(old.step||""))state.step=old.step;if(typeof old.service==="string")state.service=old.service.slice(0,200);if(typeof old.date==="string")state.date=old.date.slice(0,120);if(typeof old.details==="string")state.details=old.details.slice(0,300)}
@@ -16,10 +16,14 @@ function process(message:string,old:State={},business="el negocio",info:any={}){
  else if(state.step==="service"){state.service=message.slice(0,200);state.step=state.intent==="appointment"?"date":"details";reply=state.intent==="appointment"?"¿Qué fecha y hora prefieres? La disponibilidad se confirmará después.":"Describe brevemente qué necesitas para el presupuesto."}
  else if(state.step==="date"){state.date=message.slice(0,120);state.step="contact";reply="¿Qué nombre y medio de contacto quieres facilitar? No compartas datos sensibles."}
  else if(state.step==="details"){state.details=message.slice(0,300);state.step="contact";reply="¿Qué nombre y medio de contacto quieres facilitar? No compartas datos sensibles."}
- else if(state.step==="contact"){intent=state.intent;ready=true;handoff=true;reply="Solicitud preparada para revisión humana. Esta demo no guarda datos, no envía mensajes ni confirma reservas o presupuestos.";return {reply,intent,state:{...state,contact:message.slice(0,200)},ready,handoff,submitted:false}}
+ else if(state.step==="contact"){intent=state.intent;ready=true;handoff=true;reply="Solicitud preparada para revisión del supervisor. Esta demo no guarda datos, no envía mensajes ni confirma reservas o presupuestos.";return {reply,intent,state:{...state,contact:message.slice(0,200)},ready,handoff,submitted:false}}
  return {reply,intent,state,ready,handoff,submitted:false};
 }
 Deno.serve(async req=>{
+ const origin=req.headers.get("origin")||"";
+ const cors={...baseCors,...(["https://oscarlorenzo12.github.io","https://officeai-web.netlify.app"].includes(origin)?{"Access-Control-Allow-Origin":origin}:{})};
+ const respond=(x:unknown,s=200)=>new Response(JSON.stringify(x),{status:s,headers:{...cors,"content-type":"application/json","cache-control":"no-store"}});
+
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
  if(req.method!=="POST")return respond({error:"Method not allowed"},405);
  if(!(req.headers.get("content-type")||"").includes("application/json"))return respond({error:"JSON required"},415);
