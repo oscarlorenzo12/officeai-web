@@ -47,3 +47,8 @@ Alternativa inicial: Netlify Free permite expresamente proyectos comerciales den
 
 ## Alcance operativo previo a apertura — 14 diciembre 2026
 Gestión interna supervisada disponible; recepción pública y cobros reales cerrados. No tratar datos de terceros por cuenta de clientes hasta formalizar el encargo y comprobar garantías. No utilizar Gmail de consumo como canal de tratamiento por cuenta de clientes sin resolver su adecuación. Stripe y WhatsApp permanecen fuera del lanzamiento inicial si no se validan sus condiciones. La revisión de proveedores es pendiente, no una certificación de cumplimiento.
+
+## Revisión documental de proveedores — 14 diciembre 2026
+- Supabase: https://supabase.com/legal/customer-resources/data-processing-addendum — DPA integrado en condiciones, roles de encargado/subencargado, cláusulas tipo UE; base y copias en región seleccionada, otros registros pueden tratarse fuera. Revisar lista https://supabase.com/legal/customer-resources/subprocessor-list y condiciones de cuenta. Eliminación tras cierre de proyecto/cuenta en 30 días con excepciones de registros y obligaciones legales.
+- Cloudflare: https://www.cloudflare.com/cloudflare-customer-dpa/ — versión 6.4, 3 abril 2026; contempla acuerdo self-serve, seguridad, subencargados, devolución/supresión y transferencias. Lista https://www.cloudflare.com/gdpr/subprocessors/. Confirmar aceptación y alcance efectivo de Pages Free, registros y transferencias.
+- No se ha aceptado ningún contrato en nombre del titular ni certificado cumplimiento. Pendiente inventario efectivo, evaluación de transferencias y conservación, aprobación profesional y autorización de apertura. Mantener datos sensibles fuera del servicio inicial.
