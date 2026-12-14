@@ -1,6 +1,6 @@
 # Commercial worker: unattended processing
 
-Current worker v13 requires an authenticated organization owner/admin. Keep that endpoint unchanged. pg_cron is installed; pg_net is not installed. No scheduler has been enabled.
+Current worker v13 requires an authenticated organization owner/admin. Keep that endpoint unchanged. pg_cron is installed; pg_net is not installed. The internal scheduler is enabled as documented below.
 
 Proposed internal scheduler: process only explicitly queued proposal_draft jobs, at most ten per run, scoped to the authorized organization; verify the recorded creator remains an owner/admin; claim queued rows atomically with FOR UPDATE SKIP LOCKED; produce internal drafts only; preserve existing tariffs and reject missing or malformed proposals. Do not impersonate a user or expose a service key. Use a private database routine with no public/anon/authenticated execute grants, and a dedicated scheduled job. Test with rollback and compare output to worker v13 before enabling. No web research, mail sending, payments or public intake in this scheduler.
 
@@ -8,3 +8,6 @@ Activation gate: verify authenticated bulk queue and worker output first; review
 
 ## Activation evidence — 2026-12-14
 Private processor installed; anon/authenticated execute revoked. Rollback test with eleven CRM prospects produced ten safe completed drafts, one queued, zero failed. Cron job 3 `officeai-internal-proposal-drafts` active every ten minutes; first run 04:20 UTC succeeded. Production queue still empty; authenticated administrator must enqueue the initial prospects. No external communications enabled.
+
+## Gmail integration gate
+Use a separate server-side OAuth integration for the OfficeAI mailbox; ChatGPT connector access is not application authorization. Start with draft-only capability, no automatic sending. Keep tokens out of Git and browser storage, restrict access to authorized administrators, and verify consent, revocation and applicable provider terms. External commercial outreach requires a documented lawful channel and explicit launch approval. No OAuth credentials or mail integration have been configured.
