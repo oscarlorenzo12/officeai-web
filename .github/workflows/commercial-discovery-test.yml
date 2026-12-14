@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/commercial-discovery-test.yml'
       - 'scripts/extract-commercial-osm.py'
+      - 'scripts/test-commercial-osm.py'
 permissions:
   contents: read
 jobs:
@@ -15,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install extractor dependency
         run: python -m pip install osmium==4.1.1
+      - name: Run isolated extractor tests
+        run: python scripts/test-commercial-osm.py
       - name: Download public Galicia extract
         run: curl --fail --location --retry 3 --retry-connrefused --retry-all-errors --connect-timeout 20 --max-time 180 --output galicia.osm.pbf https://download.geofabrik.de/europe/spain/galicia-latest.osm.pbf
       - name: Extract candidates
