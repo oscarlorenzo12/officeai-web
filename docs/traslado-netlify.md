@@ -95,3 +95,9 @@ Intervenciones del titular si no se obtiene acceso de gestión: confirmar config
 - Demo local: retención de fecha/hora y validación de contacto ficticio (2c2d54c, e8f650c, f741f45).
 - Asistente conectado: fuente 63809b2, desplegada como officeai-assistant-free v14; código y verify_jwt comprobados por lectura posterior. Respaldo privado 8d709a3.
 - Cuatro comprobaciones ejecutadas sobre lógica extraída: cita con fecha/hora, contacto por turnos, presupuesto sin envío y reinicio; todas correctas. Pendiente prueba HTTP autenticada desde Cloudflare. No se habilita captación ni cobro.
+
+
+### Cierre asistente y revisión comercial — 14/12/2026
+- Asistente conectado v15 (b7b8d59), interfaz 61af53f, respaldo privado ab9bfad. Usuario confirmó prueba desde Cloudflare; consulta de lectura verificó solicitud de cita pendiente con nombre, contacto, fecha y detalles presentes. No repetir.
+- Ocho RPC comerciales existentes, sin EXECUTE para anon. Revisión de definiciones: aceptación y pago inicial exigen administrador y membresía; conversión y vinculación exigen membresía owner/admin; confirmación mensual y generación de cuotas exigen administrador de plataforma. No se modifican permisos sin resolver el alcance de ese rol.
+- Finanzas: interfaz confirma vencimiento día 5, prorrateo solo mes de alta y cuotas completas hasta baja efectiva; RPC valida p_due pero calcula vencimiento fijo según alta/día 5. No se cambia política ni se registran pagos ficticios. Pendiente prueba transaccional aislada del circuito comercial y revisión de coherencia de permisos.
