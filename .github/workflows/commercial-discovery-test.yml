@@ -1,6 +1,10 @@
 name: Commercial discovery offline test
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/commercial-discovery-test.yml'
+      - 'scripts/extract-commercial-osm.py'
 permissions:
   contents: read
 jobs:
