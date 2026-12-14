@@ -21,7 +21,7 @@ function process(message:string,old:State={},business="el negocio",info:any={}){
 }
 Deno.serve(async req=>{
  const origin=req.headers.get("origin")||"";
- const cors={...baseCors,...(["https://oscarlorenzo12.github.io","https://officeai-web.netlify.app"].includes(origin)?{"Access-Control-Allow-Origin":origin}:{})};
+ const cors={...baseCors,...(["https://oscarlorenzo12.github.io","https://officeai-web.netlify.app","https://officeai-web.pages.dev"].includes(origin)?{"Access-Control-Allow-Origin":origin}:{})};
  const respond=(x:unknown,s=200)=>new Response(JSON.stringify(x),{status:s,headers:{...cors,"content-type":"application/json","cache-control":"no-store"}});
 
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
