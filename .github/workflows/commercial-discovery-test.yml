@@ -1,0 +1,31 @@
+name: Commercial discovery offline test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install extractor dependency
+        run: python -m pip install osmium==4.1.1
+      - name: Download public Galicia extract
+        run: curl --fail --location --retry 2 --max-time 180 --output galicia.osm.pbf https://download.geofabrik.de/europe/spain/galicia-latest.osm.pbf
+      - name: Extract candidates
+        run: python scripts/extract-commercial-osm.py galicia.osm.pbf candidates.jsonl
+      - name: Validate output
+        run: |
+          python - <<'PY'
+          import json, collections
+          rows=[json.loads(line) for line in open('candidates.jsonl',encoding='utf-8')]
+          assert rows
+          assert len({r['source_id'] for r in rows})==len(rows)
+          assert all(r['verification_required'] and r['license']=='ODbL-1.0' for r in rows)
+          print('Candidates:',len(rows))
+          print(dict(collections.Counter(r['sector'] for r in rows)))
+          PY
+      - name: Remove temporary source and candidates
+        if: always()
+        run: rm -f galicia.osm.pbf candidates.jsonl
