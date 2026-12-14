@@ -6,6 +6,9 @@ on:
       - '.github/workflows/commercial-discovery-test.yml'
       - 'scripts/extract-commercial-osm.py'
       - 'scripts/test-commercial-osm.py'
+concurrency:
+  group: commercial-discovery-test
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
