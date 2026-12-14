@@ -89,3 +89,9 @@ Intervenciones del titular si no se obtiene acceso de gestión: confirmar config
 - Prueba HTTP aportada por titular el 14 diciembre 2026: POST vacío a lead-intake desde Origin https://officeai-web.pages.dev, HTTP 503, Access-Control-Allow-Origin exacto y mensaje «Captación comercial temporalmente cerrada». Cierre validado desde nuevo origen; no repetir. No copiar cookies ni identificadores de petición. Otras funciones conservan verificación de fuente, no prueba HTTP individual.
 
 - 14 diciembre: titular confirma funcionamiento de recuperación de contraseña en Cloudflare tras incidencia 429. Se acepta validación funcional del titular, sin repetir correos. Nueve hitos principales de migración comprobados; quedan pruebas HTTP individuales de otras funciones, mejoras de conversación y revisión jurídica/fiscal y garantías antes de apertura. Netlify respaldo, sin gastos ni autorización de cobros o captación.
+
+
+### Asistente conectado — 14/12/2026
+- Demo local: retención de fecha/hora y validación de contacto ficticio (2c2d54c, e8f650c, f741f45).
+- Asistente conectado: fuente 63809b2, desplegada como officeai-assistant-free v14; código y verify_jwt comprobados por lectura posterior. Respaldo privado 8d709a3.
+- Cuatro comprobaciones ejecutadas sobre lógica extraída: cita con fecha/hora, contacto por turnos, presupuesto sin envío y reinicio; todas correctas. Pendiente prueba HTTP autenticada desde Cloudflare. No se habilita captación ni cobro.
