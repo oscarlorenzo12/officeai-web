@@ -109,3 +109,6 @@ Intervenciones del titular si no se obtiene acceso de gestión: confirmar config
 
 ### Confirmación de publicación — 14 diciembre 2026
 - Titular aporta panel Cloudflare Pages: producción main 9c2b61f1cb0a0bc2faf623fd666a32fcd32b3f5e, dominio officeai-web.pages.dev, despliegues automáticos habilitados. Correspondencia de versión publicada confirmada por evidencia del titular; no implica nueva prueba integral de artefacto. No repetir beta privada ni pruebas de recuperación. Pendientes de apertura: garantías, revisión jurídica/fiscal y autorización expresa. Sin cobros ni captación pública.
+
+### Confirmación final de publicación — 14 diciembre 2026
+Titular aporta panel Cloudflare con producción main 0de91d0c4e24c7c798f5db76dec4e3a051494697, dominio officeai-web.pages.dev, despliegue c399d9e4 y despliegues automáticos habilitados. Coincide con HEAD comprobado antes de esta actualización documental. Cierre de comprobación de publicación, no auditoría integral. No repetir salvo regresión funcional. Investigación comercial externa separada del lanzamiento principal; revisión jurídica/fiscal y autorización expresa de apertura y cobros pendientes.
