@@ -15,7 +15,9 @@ Responsable: titular persona física que opera bajo el nombre comercial OfficeAI
 | Proveedor | Función | Comprobación pendiente |
 |---|---|---|
 | Supabase | Base de datos, autenticación y funciones | Región del proyecto comprobada: eu-west-1; DPA oficial integra las condiciones de servicio (https://supabase.com/legal/customer-resources/data-processing-addendum); confirmar cuenta, versión aplicable, retención y subencargados |
-| GitHub | Repositorio y alojamiento web | Repositorio público, rama main; GitHub Pages registra IP de visitantes por seguridad según documentación oficial. Verificar condiciones de tratamiento y conservación. GitHub Pages prohíbe alojamiento gratuito para explotar negocios en línea o SaaS comercial; mantener solo pruebas de prelanzamiento y migrar alojamiento antes de apertura (https://docs.github.com/es/site-policy/github-terms/github-terms-for-additional-products-and-features) |
+| Cloudflare Pages | Alojamiento web actual | Publicación confirmada por titular; pendiente verificar DPA aplicable, subencargados, transferencias, registros y límites comerciales del plan. |
+| Netlify | Alojamiento de respaldo | Despliegues pausados por límite gratuito; verificar tratamiento de registros y condiciones de conservación. |
+| GitHub | Repositorio y alojamiento histórico de pruebas | Repositorio público, rama main; GitHub Pages registra IP de visitantes por seguridad según documentación oficial. Verificar condiciones de tratamiento y conservación. GitHub Pages prohíbe alojamiento gratuito para explotar negocios en línea o SaaS comercial; mantener solo pruebas de prelanzamiento y migrar alojamiento antes de apertura (https://docs.github.com/es/site-policy/github-terms/github-terms-for-additional-products-and-features) |
 | Gmail (Google) | Correo de contacto | Google indica que Gmail de consumo no dispone de DPA; verificar modalidad de cuenta y rol antes de tratar datos por cuenta de clientes (https://support.google.com/policies/answer/9581826). No contratar planes de pago sin autorización. |
 | Vercel | Infraestructura de despliegue cuando corresponda | Proyectos activos, región y registros |
 | Meta | Integración WhatsApp cuando se habilite | Roles de tratamiento, destinatarios y transferencias |
@@ -35,10 +37,13 @@ Alternativa inicial: Netlify Free permite expresamente proyectos comerciales den
 ## Aprobación previa al lanzamiento
 - [x] Figura jurídica elegida: persona física, nombre comercial OfficeAI.
 - [x] Ficha de emisor completa verificada en Supabase (España). Los valores no se copian al repositorio público.
-- [x] Titular autorizó publicar la identificación fiscal guardada; implementada mediante función independiente de solo lectura y página de aviso legal. No se han almacenado valores fiscales en GitHub. Pendiente comprobar visualización publicada.
+- [x] Titular autorizó publicar la identificación fiscal guardada; implementada mediante función independiente de solo lectura y página de aviso legal. No se han almacenado valores fiscales en GitHub. Visualización publicada en Cloudflare confirmada por titular; revisar formato y domicilio completo en privado.
 - [x] Condiciones de baja, renovación y pausa documentadas conforme al calendario implementado.
 - [ ] Validación jurídica del preaviso y calendario de baja.
 - [ ] IVA, facturación y tratamiento de devoluciones conforme a ley.
 - [ ] Inventario de proveedores, transferencias, conservación y cookies.
 - [ ] Acuerdo de encargo y revisión jurídica.
 - [ ] Aprobación del contenido definitivo para captación y autorización separada para apertura y cobros reales. La autorización de identificación legal no autoriza la captación.
+
+## Alcance operativo previo a apertura — 14 diciembre 2026
+Gestión interna supervisada disponible; recepción pública y cobros reales cerrados. No tratar datos de terceros por cuenta de clientes hasta formalizar el encargo y comprobar garantías. No utilizar Gmail de consumo como canal de tratamiento por cuenta de clientes sin resolver su adecuación. Stripe y WhatsApp permanecen fuera del lanzamiento inicial si no se validan sus condiciones. La revisión de proveedores es pendiente, no una certificación de cumplimiento.
