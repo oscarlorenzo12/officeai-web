@@ -4,7 +4,7 @@ const baseCors={"Access-Control-Allow-Headers":"authorization, apikey, content-t
 
 Deno.serve(async(req)=>{
  const origin=req.headers.get("origin")||"";
- const cors={...baseCors,"Vary":"Origin",...(["https://oscarlorenzo12.github.io","https://officeai-web.netlify.app"].includes(origin)?{"Access-Control-Allow-Origin":origin}:{})};
+ const cors={...baseCors,"Vary":"Origin",...(["https://oscarlorenzo12.github.io","https://officeai-web.netlify.app","https://officeai-web.pages.dev"].includes(origin)?{"Access-Control-Allow-Origin":origin}:{})};
  const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:cors});
 
  if(req.method==="OPTIONS")return new Response(null,{headers:cors});
