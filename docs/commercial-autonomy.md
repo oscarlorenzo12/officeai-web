@@ -1,0 +1,7 @@
+# Commercial worker: unattended processing
+
+Current worker v13 requires an authenticated organization owner/admin. Keep that endpoint unchanged. pg_cron is installed; pg_net is not installed. No scheduler has been enabled.
+
+Proposed internal scheduler: process only explicitly queued proposal_draft jobs, at most ten per run, scoped to the authorized organization; verify the recorded creator remains an owner/admin; claim queued rows atomically with FOR UPDATE SKIP LOCKED; produce internal drafts only; preserve existing tariffs and reject missing or malformed proposals. Do not impersonate a user or expose a service key. Use a private database routine with no public/anon/authenticated execute grants, and a dedicated scheduled job. Test with rollback and compare output to worker v13 before enabling. No web research, mail sending, payments or public intake in this scheduler.
+
+Activation gate: verify authenticated bulk queue and worker output first; review database privileges, job cancellation and retry behavior; explicitly enable only internal draft processing. External integrations and commercial launch remain separate gates.
