@@ -16,7 +16,7 @@ jobs:
       - name: Install extractor dependency
         run: python -m pip install osmium==4.1.1
       - name: Download public Galicia extract
-        run: curl --fail --location --retry 2 --max-time 180 --output galicia.osm.pbf https://download.geofabrik.de/europe/spain/galicia-latest.osm.pbf
+        run: curl --fail --location --retry 3 --retry-connrefused --retry-all-errors --connect-timeout 20 --max-time 180 --output galicia.osm.pbf https://download.geofabrik.de/europe/spain/galicia-latest.osm.pbf
       - name: Extract candidates
         run: python scripts/extract-commercial-osm.py galicia.osm.pbf candidates.jsonl
       - name: Validate output
