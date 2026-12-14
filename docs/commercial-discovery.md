@@ -4,3 +4,5 @@ Geofabrik public Galicia PBF: https://download.geofabrik.de/europe/spain/galicia
 
 ## Validation status
 GitHub Actions run 49212312930 installed osmium successfully but Geofabrik HTTPS connection failed (curl exit 7). Subsequent download retries did not establish a successful extraction. Commit 5dd0c6e pauses external downloads in CI; run 49212663226 validates isolated extractor tests only. No live candidates imported. Before reactivation require successful bounded download, actual PBF extraction, source attribution, independent contact verification, deduplication and private staging. Never treat passing unit tests as successful external discovery.
+
+Run 49212663226 completed successfully. Isolated extractor tests passed; external download and actual candidate extraction remain unverified. Keep commercial discovery separate from core website release.
