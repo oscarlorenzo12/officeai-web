@@ -22,3 +22,6 @@ jobs:
       - run: node scripts/commercial-dedup.mjs --self-test
       - run: node scripts/commercial-import-preview.mjs --self-test
       - run: node scripts/commercial-madrid-source.mjs --self-test
+      - name: Probe public Madrid census endpoint
+        continue-on-error: true
+        run: node scripts/commercial-madrid-source.mjs --probe
