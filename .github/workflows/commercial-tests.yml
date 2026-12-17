@@ -24,3 +24,4 @@ jobs:
       - run: node scripts/commercial-madrid-source.mjs --self-test
       - name: Probe public Madrid census endpoint
         run: node scripts/commercial-madrid-source.mjs --probe
+      - run: node scripts/commercial-research-batch.mjs --self-test
