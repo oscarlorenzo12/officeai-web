@@ -14,3 +14,6 @@ Use a separate server-side OAuth integration for the OfficeAI mailbox; ChatGPT c
 
 ## Discovery integration — 2026-12-17
 Private checkpoint schema deployed; public, anon and authenticated access revoked. Database runner and qualification/import preview passed mocked CI tests (runs 50129053017 and 50130425305). Independent evidence acquisition, scoped runtime identity, real database execution and CRM insertion remain blocked or unverified. Do not mark census-only records qualified. No production discovery scheduler enabled. Existing internal proposal scheduler remains separate. Authenticated admin queue and Gmail draft test remain required.
+
+## Gmail reconciliation — 2026-12-18
+Authenticated first test reached token renewal and reservation but recorded uncertain with no draft ID. OfficeAI mailbox draft listing returned zero drafts twice. Diagnostics v2 deployed with JWT verification; logs contain only HTTP status or fixed transport/missing-ID markers. Private backup commit 2ad84ec9d3f8a365fecc1b095218ea6d8de52. History table RLS enabled, anon/authenticated grants revoked. First attempt archived atomically; one history row, zero active rows. Second test requires existing authenticated administrator session. No send route enabled. Do not retry automatically.
