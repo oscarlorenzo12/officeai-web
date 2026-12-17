@@ -8,7 +8,7 @@ export async function discover(offset=0, fetcher=fetch){
  const body=await response.json();
  if(body.success!==true||!Array.isArray(body.result?.records)) throw new Error('Invalid census response');
  // Do not export raw records, which may contain personal data.
- return {source:'https://datos.madrid.es/dataset/200085-0-censo-locales/resource/200085-1-censo-locales',license:'CC BY 4.0',received:body.result.records.length,nextOffset:offset+body.result.records.length,verified:0};
+ return {source:'https://datos.madrid.es/dataset/200085-0-censo-locales/resource/200085-1-censo-locales',license:'CC BY 4.0',received:body.result.records.length,nextOffset:offset+body.result.records.length,verified:0,fields:[...new Set(body.result.records.flatMap(record=>Object.keys(record)))].sort()};
 }
 if(process.argv[2]==='--probe') console.log(JSON.stringify(await discover()));
 if(process.argv[2]==='--self-test'){
