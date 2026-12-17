@@ -21,3 +21,4 @@ jobs:
           node-version: '22'
       - run: node scripts/commercial-dedup.mjs --self-test
       - run: node scripts/commercial-import-preview.mjs --self-test
+      - run: node scripts/commercial-madrid-source.mjs --self-test
