@@ -1,0 +1,23 @@
+name: Commercial module tests
+on:
+  push:
+    paths:
+      - 'scripts/commercial-*.mjs'
+      - '.github/workflows/commercial-tests.yml'
+  pull_request:
+    paths:
+      - 'scripts/commercial-*.mjs'
+      - '.github/workflows/commercial-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/commercial-dedup.mjs --self-test
+      - run: node scripts/commercial-import-preview.mjs --self-test
