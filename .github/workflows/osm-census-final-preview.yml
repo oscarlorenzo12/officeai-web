@@ -1,0 +1,31 @@
+name: OfficeAI final regional census preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/osm-census-final-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Final regional census
+        run: |
+          failed=0
+          for region in 'Aragón' 'País Vasco' 'Región de Murcia' 'Castilla y León'; do
+            python3 scripts/osm-census-preview.py --region "$region" --limit 400 --output "$region.csv" || failed=1
+            sleep 30
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: officeai-final-regional-census
+          path: '*.csv'
+          retention-days: 7
+          if-no-files-found: error
