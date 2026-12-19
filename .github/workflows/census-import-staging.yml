@@ -1,0 +1,49 @@
+name: OfficeAI census import staging
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/census-import-staging.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50508325111
+          artifact-ids: 17318255325
+          path: inputs
+      - name: Validate and partition staging records
+        run: |
+          python3 - <<'PY'
+          import csv, pathlib, json, collections
+          p=pathlib.Path("inputs/census-merged.csv")
+          rows=list(csv.DictReader(p.open(encoding="utf-8-sig")))
+          assert len(rows)==4554
+          assert len({r["source"] for r in rows})==len(rows)
+          assert all(r["status"]=="census_only" for r in rows)
+          out=pathlib.Path("staging");out.mkdir()
+          groups=collections.defaultdict(list)
+          for r in rows:
+              group="duplicate_review" if r["possible_duplicate"]=="yes" else ("priority_review" if r["priority"]=="high_review" else "standard_review")
+              groups[group].append(dict(r,outreach_authorized="no"))
+          for group, records in groups.items():
+              for i in range(0,len(records),500):
+                  with (out/f"{group}-{i//500+1:02}.csv").open("w",encoding="utf-8-sig",newline="") as f:
+                      w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records[i:i+500])
+          summary={k:len(v) for k,v in groups.items()}
+          assert sum(summary.values())==len(rows)
+          (out/"summary.json").write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: officeai-import-staging
+          path: staging/
+          retention-days: 7
+          if-no-files-found: error
