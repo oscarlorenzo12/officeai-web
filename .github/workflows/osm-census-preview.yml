@@ -9,9 +9,11 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Validate script
         run: python3 -m py_compile scripts/osm-census-preview.py
       - name: Galicia census
