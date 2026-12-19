@@ -22,7 +22,9 @@ jobs:
         run: |
           python3 - <<'PY'
           import csv, pathlib, json, collections
-          p=pathlib.Path("inputs/census-merged.csv")
+          files=list(pathlib.Path("inputs").rglob("census-merged.csv"))
+          assert len(files)==1, "Expected exactly one merged census"
+          p=files[0]
           rows=list(csv.DictReader(p.open(encoding="utf-8-sig")))
           assert len(rows)==4554
           assert len({r["source"] for r in rows})==len(rows)
