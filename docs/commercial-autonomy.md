@@ -17,3 +17,6 @@ Private checkpoint schema deployed; public, anon and authenticated access revoke
 
 ## Gmail reconciliation — 2026-12-18
 Authenticated first test reached token renewal and reservation but recorded uncertain with no draft ID. OfficeAI mailbox draft listing returned zero drafts twice. Diagnostics v2 deployed with JWT verification; logs contain only HTTP status or fixed transport/missing-ID markers. Private backup commit 2ad84ec9d3f8a365fe65dcc1b095218ea6d8de52. History table RLS enabled, anon/authenticated grants revoked. First attempt archived atomically; one history row, zero active rows. Second test requires existing authenticated administrator session. No send route enabled. Do not retry automatically.
+
+## Gmail draft acceptance — 2026-12-19
+Owner enabled Gmail API and granted compose permission; authenticated UI reported successful internal draft creation. Independent OfficeAI mailbox listing confirmed exactly one recipientless internal test draft, with DRAFT label and no recipients. Draft-only acceptance passed; do not repeat or send the test. General proposal-to-Gmail integration, reply access, discovery and launch approval remain separate pending gates. No production sending authorized.
