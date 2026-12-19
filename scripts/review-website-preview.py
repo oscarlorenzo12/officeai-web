@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local review only: no CRM writes, no email harvesting or sending."""
-import argparse, csv, time, urllib.request, urllib.error, urllib.robotparser, socket, ipaddress
+import argparse, csv, time, urllib.request, urllib.error, urllib.robotparser, socket, ipaddress, http.client, ssl
 from urllib.parse import urlsplit
 from html.parser import HTMLParser
 AGENT="OfficeAIReview"
@@ -18,14 +18,24 @@ def main():
     p.add_argument("input"); p.add_argument("output")
     p.add_argument("--limit",type=int,choices=range(1,501),default=10)
     a=p.parse_args()
-    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
     def fetch(url):
         u=urlsplit(url)
         if u.scheme not in ('http','https') or not u.hostname or u.username or u.password or u.port not in (None,80,443): raise ValueError('invalid URL')
         addresses=socket.getaddrinfo(u.hostname,u.port or (443 if u.scheme=='https' else 80),type=socket.SOCK_STREAM)
         if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses): raise ValueError('non-public address')
-        with opener.open(urllib.request.Request(url,headers={"User-Agent":AGENT}),timeout=10) as r:
+        # Connect only to an address from the validated DNS response.
+        port=u.port or (443 if u.scheme=="https" else 80)
+        ip=addresses[0][4][0]
+        conn=(http.client.HTTPSConnection(u.hostname,port,timeout=10,context=ssl.create_default_context()) if u.scheme=="https" else http.client.HTTPConnection(u.hostname,port,timeout=10))
+        conn._create_connection=lambda address,timeout,source_address=None: socket.create_connection((ip,port),timeout,source_address)
+        try:
+            target=(u.path or "/")+("?" + u.query if u.query else "")
+            conn.request("GET",target,headers={"User-Agent":AGENT})
+            r=conn.getresponse()
+            if r.status!=200: raise OSError("HTTP status "+str(r.status))
             return r.read(524288).decode("utf-8","replace")
+        finally:
+            conn.close()
     with open(a.input,encoding="utf-8-sig",newline="") as f:
         rows=list(csv.DictReader(f))
     # Explicit human approval of domains required before any network request.
