@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local review only: no CRM writes, no email harvesting or sending."""
-import argparse, csv, time, urllib.request, urllib.error, urllib.robotparser
+import argparse, csv, time, urllib.request, urllib.error, urllib.robotparser, socket, ipaddress
 from urllib.parse import urlsplit
 from html.parser import HTMLParser
 AGENT="OfficeAIReview"
@@ -18,8 +18,12 @@ def main():
     p.add_argument("input"); p.add_argument("output")
     p.add_argument("--limit",type=int,choices=range(1,501),default=10)
     a=p.parse_args()
-    opener=urllib.request.build_opener(NoRedirect())
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
     def fetch(url):
+        u=urlsplit(url)
+        if u.scheme not in ('http','https') or not u.hostname or u.username or u.password or u.port not in (None,80,443): raise ValueError('invalid URL')
+        addresses=socket.getaddrinfo(u.hostname,u.port or (443 if u.scheme=='https' else 80),type=socket.SOCK_STREAM)
+        if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses): raise ValueError('non-public address')
         with opener.open(urllib.request.Request(url,headers={"User-Agent":AGENT}),timeout=10) as r:
             return r.read(524288).decode("utf-8","replace")
     with open(a.input,encoding="utf-8-sig",newline="") as f:
@@ -47,7 +51,8 @@ def main():
                         time.sleep(delay)
                         parser=Links();parser.feed(fetch(url));status="reachable";contact="yes" if parser.contact else "not_detected"
             except (ValueError,OSError,urllib.error.URLError): status="manual_review_error"
-            w.writerow(dict(name=r["name"],website=url,source=r["source"],website_status=status,contact_link_detected=contact,outreach_authorized="no"))
+            row=dict(name=r["name"],website=url,source=r["source"],website_status=status,contact_link_detected=contact,outreach_authorized="no")
+            w.writerow({k:("'"+v if v.startswith(("=","+","-","@","\t","\r")) else v) for k,v in row.items()})
             time.sleep(3)
     print(f"Reviewed {len(approved)} approved rows; no outreach authorized.")
 if __name__=="__main__": main()
