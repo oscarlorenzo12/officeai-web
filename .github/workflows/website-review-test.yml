@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/website-review-test.yml'
+      - 'scripts/review-website-preview.py'
 permissions:
   contents: read
 jobs:
@@ -33,5 +34,17 @@ jobs:
               subprocess.run(["python3","scripts/review-website-preview.py",str(a),str(b)],check=True)
               with b.open(encoding="utf-8-sig") as f:
                   assert list(csv.DictReader(f))==[]
+          with tempfile.TemporaryDirectory() as d:
+              a=pathlib.Path(d)/"input.csv"
+              b=pathlib.Path(d)/"output.csv"
+              a.write_text("name,website,source,domain_review_approved\n=Test,http://127.0.0.1,fixture,yes\n")
+              subprocess.run(["python3","scripts/review-website-preview.py",str(a),str(b),"--limit","500"],check=True)
+              with b.open(encoding="utf-8-sig") as f:
+                  rows=list(csv.DictReader(f))
+                  assert len(rows)==1
+                  assert rows[0]["website_status"]=="manual_review_error"
+                  assert rows[0]["name"]=="'=Test"
+                  assert rows[0]["outreach_authorized"]=="no"
+          print("PASS: private address rejection, CSV escaping, batch limit")
           print("PASS: syntax, contact detection, negative detection, unapproved row skipped")
           PY
