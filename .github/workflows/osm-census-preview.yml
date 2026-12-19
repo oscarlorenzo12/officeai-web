@@ -1,0 +1,24 @@
+name: OfficeAI census preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/osm-census-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate script
+        run: python3 -m py_compile scripts/osm-census-preview.py
+      - name: Galicia census
+        run: python3 scripts/osm-census-preview.py --region Galicia --limit 1000 --output officeai-census.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: officeai-galicia-census
+          path: officeai-census.csv
+          retention-days: 7
+          if-no-files-found: error
