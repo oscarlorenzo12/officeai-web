@@ -1,0 +1,50 @@
+name: Priority website review preview
+on:
+  workflow_dispatch:
+    inputs:
+      approve_domains:
+        description: "Approve public website checks for priority census candidates"
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    if: inputs.approve_domains == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50526367639
+          artifact-ids: 17325102477
+          path: inputs
+      - name: Prepare approved priority census rows
+        run: |
+          python3 - <<'PY'
+          import csv,pathlib
+          p=next(pathlib.Path("inputs").rglob("priority_review-01.csv"))
+          with p.open(encoding="utf-8-sig") as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==259
+          with open("approved.csv","w",encoding="utf-8",newline="") as f:
+              w=csv.DictWriter(f,fieldnames=["name","website","source","domain_review_approved"])
+              w.writeheader()
+              for r in rows:
+                  assert r["outreach_authorized"]=="no"
+                  w.writerow(dict(name=r["name"],website=r["website"],source=r["source"],domain_review_approved="yes"))
+          PY
+      - run: python3 scripts/review-website-preview.py approved.csv reviewed.csv --limit 500
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: priority-website-review
+          path: reviewed.csv
+          if-no-files-found: warn
+          retention-days: 7
