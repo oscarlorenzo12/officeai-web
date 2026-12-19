@@ -1,0 +1,32 @@
+name: OfficeAI national census preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/osm-census-national-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Madrid regional census
+        run: python3 scripts/osm-census-preview.py --region 'Comunidad de Madrid' --limit 1000 --output madrid.csv
+      - name: Pause between requests
+        if: success()
+        run: sleep 30
+      - name: Catalonia regional census
+        run: python3 scripts/osm-census-preview.py --region Catalunya --limit 1000 --output catalunya.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: officeai-national-census-preview
+          path: |
+            madrid.csv
+            catalunya.csv
+          retention-days: 7
+          if-no-files-found: error
