@@ -5,7 +5,7 @@ from pathlib import Path
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--region", choices=["Galicia","Comunidad de Madrid","Catalunya","Andalucía","Comunitat Valenciana"], default="Galicia")
+    p.add_argument("--region", choices=["Galicia","Comunidad de Madrid","Catalunya","Andalucía","Comunitat Valenciana","Aragón","País Vasco","Región de Murcia","Castilla y León"], default="Galicia")
     p.add_argument("--limit", type=int, default=1000, choices=range(1,1001), metavar="1..1000")
     p.add_argument("--output", default="officeai-census.csv")
     args = p.parse_args()
