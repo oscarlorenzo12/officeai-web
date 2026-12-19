@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Local review only: no CRM writes, no email harvesting or sending."""
+import argparse, csv, time, urllib.request, urllib.error, urllib.robotparser
+from urllib.parse import urlsplit
+from html.parser import HTMLParser
+AGENT="OfficeAIReview"
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): return None
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.contact=False
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            href=dict(attrs).get("href","") or ""
+            if any(x in href.lower() for x in ("contact","contacto","kontakt","mailto:")): self.contact=True
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("input"); p.add_argument("output")
+    p.add_argument("--limit",type=int,choices=range(1,21),default=10)
+    a=p.parse_args()
+    opener=urllib.request.build_opener(NoRedirect())
+    def fetch(url):
+        with opener.open(urllib.request.Request(url,headers={"User-Agent":AGENT}),timeout=10) as r:
+            return r.read(524288).decode("utf-8","replace")
+    with open(a.input,encoding="utf-8-sig",newline="") as f:
+        rows=list(csv.DictReader(f))
+    # Explicit human approval of domains required before any network request.
+    approved=[r for r in rows if r.get("domain_review_approved")=="yes"][:a.limit]
+    fields=["name","website","source","website_status","contact_link_detected","outreach_authorized"]
+    with open(a.output,"w",encoding="utf-8-sig",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+        for r in approved:
+            url=r["website"]; status="manual_review"; contact="unknown"
+            try:
+                u=urlsplit(url)
+                if u.scheme not in ("http","https") or not u.hostname or u.username or u.password or u.port not in (None,80,443): raise ValueError("invalid URL")
+                rp=urllib.robotparser.RobotFileParser()
+                rp.parse(fetch(u.scheme+"://"+u.netloc+"/robots.txt").splitlines())
+                if not rp.can_fetch(AGENT,url): status="robots_denied"
+                else:
+                    rate=rp.request_rate(AGENT)
+                    delay=max(3,rp.crawl_delay(AGENT) or 0,rate.seconds/rate.requests if rate and rate.requests else 0)
+                    if delay>30: status="manual_review_delay"
+                    else:
+                        time.sleep(delay)
+                        parser=Links();parser.feed(fetch(url));status="reachable";contact="yes" if parser.contact else "not_detected"
+            except (ValueError,OSError,urllib.error.URLError): status="manual_review_error"
+            w.writerow(dict(name=r["name"],website=url,source=r["source"],website_status=status,contact_link_detected=contact,outreach_authorized="no"))
+            time.sleep(3)
+    print(f"Reviewed {len(approved)} approved rows; no outreach authorized.")
+if __name__=="__main__": main()
