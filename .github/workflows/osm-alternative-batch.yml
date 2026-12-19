@@ -1,0 +1,30 @@
+name: OfficeAI alternative census batch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/osm-alternative-batch.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Collect four regions sequentially
+        run: |
+          mkdir -p preview
+          for region in "Aragón" "País Vasco" "Región de Murcia" "Castilla y León"; do
+            python3 scripts/osm-census-alternative-preview.py --region "$region" --limit 450 --output "preview/$region.csv" || echo "FAILED: $region"
+            sleep 30
+          done
+          ls -l preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: officeai-alternative-census
+          path: preview/*.csv
+          if-no-files-found: error
+          retention-days: 7
