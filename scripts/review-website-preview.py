@@ -16,7 +16,7 @@ class Links(HTMLParser):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("input"); p.add_argument("output")
-    p.add_argument("--limit",type=int,choices=range(1,21),default=10)
+    p.add_argument("--limit",type=int,choices=range(1,501),default=10)
     a=p.parse_args()
     opener=urllib.request.build_opener(NoRedirect())
     def fetch(url):
@@ -26,6 +26,8 @@ def main():
         rows=list(csv.DictReader(f))
     # Explicit human approval of domains required before any network request.
     approved=[r for r in rows if r.get("domain_review_approved")=="yes"][:a.limit]
+    if not approved:
+        print("No approved domains; no network requests.")
     fields=["name","website","source","website_status","contact_link_detected","outreach_authorized"]
     with open(a.output,"w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
