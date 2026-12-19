@@ -1,0 +1,36 @@
+name: Census transfer preview
+on:
+  push:
+    paths:
+      - '.github/workflows/census-transfer-preview.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50526367639
+          artifact-ids: 17325102477
+          path: inputs
+      - name: Export public census fields only
+        run: |
+          python3 - <<'PY'
+          import csv,json,pathlib
+          files=sorted(pathlib.Path("inputs").rglob("*review-*.csv"))
+          total=0
+          for p in files:
+              if p.name.startswith("duplicate"): continue
+              rows=list(csv.DictReader(p.open(encoding="utf-8-sig")))
+              for r in rows:
+                  assert r["outreach_authorized"]=="no"
+                  print("CENSUS_ROW "+json.dumps([r[k] for k in ("name","city","region","sector","website","source","priority")],ensure_ascii=True))
+                  total+=1
+          assert total==4545
+          print("CENSUS_TOTAL "+str(total))
+          PY
