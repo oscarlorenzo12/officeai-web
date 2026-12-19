@@ -1,0 +1,45 @@
+name: OfficeAI merge existing census
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/merge-existing-census.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50434761888
+          artifact-ids: 17287667073
+          path: inputs/galicia
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50435388348
+          artifact-ids: 17287767654
+          path: inputs/national
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50435789334
+          artifact-ids: 17288336544
+          path: inputs/south-east
+      - name: Merge and classify
+        run: |
+          mkdir -p output
+          find inputs -name '*.csv' -print0 | xargs -0 python3 scripts/merge-census-preview.py --output output/census-merged.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: officeai-merged-census
+          path: output/census-merged.csv
+          if-no-files-found: error
+          retention-days: 7
