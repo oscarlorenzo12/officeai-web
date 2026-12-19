@@ -10,9 +10,19 @@ def main():
     p.add_argument("--output", default="officeai-census.csv")
     args = p.parse_args()
     query = '[out:json][timeout:90];area["boundary"="administrative"]["admin_level"="4"]["name"="'+args.region+'"]->.r;(nwr["name"]["office"~"^(estate_agent|accountant|lawyer|insurance|consulting)$"](area.r);nwr["name"]["shop"~"^(car_repair|beauty|optician|hairdresser)$"](area.r);nwr["name"]["amenity"~"^(dentist|clinic|veterinary)$"](area.r););out tags center '+str(args.limit)+';'
-    request = urllib.request.Request("https://overpass-api.de/api/interpreter", data=urllib.parse.urlencode({"data":query}).encode(), headers={"User-Agent":"OfficeAI-CensusPreview/1.0"})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        data=json.load(response)
+    # One bounded request; retry only transient gateway errors once.
+    import time, urllib.error
+    request = urllib.request.Request("https://overpass-api.de/api/interpreter?" + urllib.parse.urlencode({"data":query}), headers={"User-Agent":"OfficeAI-CensusPreview/1.1"})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=100) as response:
+                data=json.load(response)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (502,503,504) or attempt:
+                raise
+            print("Transient gateway error; retrying once after 15 seconds", flush=True)
+            time.sleep(15)
     if data.get("remark"):
         raise RuntimeError(data["remark"])
     rows=[]; seen=set()
