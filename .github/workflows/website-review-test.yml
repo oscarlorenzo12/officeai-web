@@ -1,0 +1,37 @@
+name: OfficeAI website reviewer offline test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/website-review-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline tests
+        run: |
+          python3 -m py_compile scripts/review-website-preview.py
+          python3 - <<'PY'
+          import runpy, subprocess, tempfile, pathlib, csv
+          m=runpy.run_path("scripts/review-website-preview.py")
+          p=m["Links"]()
+          p.feed('<a href="/contacto">Contacto</a>')
+          assert p.contact
+          p=m["Links"]()
+          p.feed('<a href="/about">About</a>')
+          assert not p.contact
+          with tempfile.TemporaryDirectory() as d:
+              a=pathlib.Path(d)/"input.csv"
+              b=pathlib.Path(d)/"output.csv"
+              a.write_text("name,website,source,domain_review_approved\nTest,https://example.invalid,fixture,no\n")
+              subprocess.run(["python3","scripts/review-website-preview.py",str(a),str(b)],check=True)
+              with b.open(encoding="utf-8-sig") as f:
+                  assert list(csv.DictReader(f))==[]
+          print("PASS: syntax, contact detection, negative detection, unapproved row skipped")
+          PY
