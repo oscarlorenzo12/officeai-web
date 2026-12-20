@@ -1,0 +1,27 @@
+name: Gmail export preview tests
+on:
+  push:
+    paths:
+      - scripts/gmail-draft-export-preview.mjs
+      - .github/workflows/gmail-export-preview-test.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {exportPreview} from './scripts/gmail-draft-export-preview.mjs';
+          const j={id:'a',organization_id:'org',job_type:'proposal_draft',status:'completed',result:{company:'Empresa',draft:'Hola',send_enabled:false,requires_approval:true}};
+          const rows=exportPreview([j,j,{...j,id:'b',result:{...j.result,gmail_draft_id:'existing'}},{...j,id:'c',status:'queued'},{...j,id:'d',organization_id:'other'},{...j,id:'e',result:{...j.result,send_enabled:true}},{...j,id:'f',result:{...j.result,gmail_transfer_status:'reserved'}}],'org');
+          assert.equal(rows.length,1);
+          assert.equal(rows[0].to,'');
+          assert.equal(rows[0].send_enabled,false);
+          assert.equal(rows[0].job_id,'a');
+          console.log('Export safeguards passed');
+          JS
