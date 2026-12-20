@@ -1,0 +1,29 @@
+name: Review results transfer
+on:
+  push:
+    paths:
+      - '.github/workflows/review-results-transfer.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50555149516
+          artifact-ids: 17337444231
+          path: inputs
+      - run: |
+          python3 - <<'PY'
+          import csv,json,pathlib
+          p=next(pathlib.Path("inputs").rglob("reviewed.csv"))
+          rows=list(csv.DictReader(p.open(encoding="utf-8-sig")))
+          assert len(rows)==259
+          for r in rows:
+              assert r["outreach_authorized"]=="no"
+              print("REVIEW_ROW "+json.dumps([r[k] for k in ("source","website_status","contact_link_detected")]))
+          PY
