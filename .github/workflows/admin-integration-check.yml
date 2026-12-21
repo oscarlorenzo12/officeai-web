@@ -1,0 +1,31 @@
+name: Admin integration check
+on:
+  push:
+    paths:
+      - admin.html
+      - .github/workflows/admin-integration-check.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('admin.html').read_text()
+          js=re.search(r'<script type="module">([\s\S]*?)</script>',s).group(1)
+          Path('/tmp/admin-check.mjs').write_text(js)
+          ids=re.findall(r'\bid="([^"]+)"',s.split('<script type="module">')[0])
+          assert len(ids)==len(set(ids)), 'Duplicate HTML IDs'
+          for x in ['companySearch','companyPrev','companyNext','companyPage','loadEvidence','evidenceRows','opportunities','oppProspect']:
+              assert x in ids,x
+          for x in ['range(offset,offset+499)','officeai_create_opportunity_quote','verification_status','data-qualify']:
+              assert x in js,x
+          print('Static integration checks passed')
+          PY
+          node --check /tmp/admin-check.mjs
