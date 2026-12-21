@@ -7,7 +7,7 @@ async function init(){const e=++epoch;const {data:{user}}=await db.auth.getUser(
 if($('org').options.length){
 const panel=document.createElement('section'), heading=document.createElement('h2'), button=document.createElement('button'), result=document.createElement('p');
 heading.textContent='Stripe · Verificación IVA manual';button.textContent='Verificar tarifa de IVA';result.setAttribute('aria-live','polite');result.textContent='Consulta de solo lectura. No genera cobros.';
-button.onclick=async()=>{button.disabled=true;try{const {data,error}=await db.functions.invoke('officeai-stripe-live-tax-check',{body:{}});if(error||!data)throw Error();result.textContent=data.valid?'Tarifa verificada: IVA 21 %, España, no incluido, activa en producción.':'La tarifa no coincide con los requisitos. Revisar configuración.';}catch{result.textContent='No se pudo verificar la tarifa. Comprueba los permisos de lectura de Stripe.';}finally{button.disabled=false}};
+button.onclick=async()=>{button.disabled=true;try{const {data,error}=await db.functions.invoke('officeai-stripe-live-tax-check',{body:{}});if(error||!data)throw Error();result.textContent=data.valid?'Tarifa verificada: IVA 21 %, España, no incluido, activa en producción.':'La tarifa no coincide: '+JSON.stringify({activo:data.active,incluido:data.inclusive,porcentaje:data.percentage,pais:data.country,tipo:data.tax_type,produccion:data.livemode});}catch{result.textContent='No se pudo verificar la tarifa. Comprueba los permisos de lectura de Stripe.';}finally{button.disabled=false}};
 panel.append(heading,button,result);$('notice').after(panel);
 }
 </script></html>
