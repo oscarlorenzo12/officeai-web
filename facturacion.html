@@ -12,16 +12,25 @@ async function liveTaxReview(id,e){
  const {data,error}=await db.functions.invoke('officeai-stripe-live-review',{body:{action:'list',organization_id:id}});
  if(e!==epoch)return;
  if(error||!data||!Array.isArray(data.contracts)||data.checkout_enabled!==false)throw Error();
- note.textContent='Cobros reales deshabilitados. Esta revisión no crea pagos ni facturas. Solo permite documentar la comprobación manual del IVA cuando proceda.';
+ note.textContent='El pago inicial requiere autorización por contrato. Esta revisión no crea pagos ni facturas. Solo permite documentar la comprobación manual del IVA cuando proceda.';
  if(!data.contracts.length){const p=document.createElement('p');p.textContent='Sin contratos de los planes de lanzamiento pendientes.';root.append(p);return;}
  for(const c of data.contracts){
  const card=document.createElement('article');card.style.cssText='padding:14px;margin:12px 0;border:1px solid #e1e7ef;border-radius:10px';
  const title=document.createElement('h3'),amount=document.createElement('p'),state=document.createElement('p');
  title.textContent=c.service_name;
  amount.textContent=Number.isSafeInteger(c.setup_cents)&&Number.isSafeInteger(c.monthly_cents)?'Alta '+money(c.setup_cents)+' · Cuota mensual '+money(c.monthly_cents)+' · Antes de impuestos':'Importes pendientes de reconciliar';
- state.textContent=c.approved?'Revisión fiscal registrada para los datos actuales. Cobros aún bloqueados.':reasons[c.reason]||'Revisión no disponible.';
+ state.textContent=c.approved?'Revisión fiscal registrada. El pago inicial se autoriza por separado.':reasons[c.reason]||'Revisión no disponible.';
  card.append(title,amount,state);
- if(c.reason==='ready'&&!c.approved){
+ if(c.approved&&id!=='d5a243bb-0f7a-4272-a529-4c079a34dcd2'){
+ const allow=document.createElement('button');allow.textContent='Autorizar pago inicial durante 7 días';
+ allow.onclick=async()=>{if(e!==epoch||!confirm('¿Confirmas que el cliente ha aceptado el contrato y sus condiciones definitivas? Podrá pagar el alta y la primera cuota proporcional con IVA en Stripe. No se cargan mensualidades automáticas.'))return;
+ allow.disabled=true;
+ try{const res=await db.functions.invoke('officeai-stripe-live-review',{body:{action:'release',organization_id:id,contract_id:c.contract_id,revision:c.revision,confirmed:true}});
+ if(res.error||!res.data?.released)throw Error();state.textContent='Pago inicial autorizado durante 7 días. El cliente debe confirmarlo en su cuenta.'}
+ catch{state.textContent='No se confirmó la autorización. Revisa contrato y servicio vinculado.';allow.disabled=false}};
+ card.append(allow);
+}
+if(c.reason==='ready'&&!c.approved){
  const label=document.createElement('label'),check=document.createElement('input'),b=document.createElement('button');
  check.type='checkbox';check.style.cssText='display:inline;width:auto;margin-right:8px';label.append(check,document.createTextNode('He revisado las fichas fiscales guardadas y confirmado que corresponde IVA del 21 % en Península o Baleares para este contrato.'));
  b.textContent='Registrar revisión fiscal';b.disabled=true;check.onchange=()=>{b.disabled=!check.checked};
