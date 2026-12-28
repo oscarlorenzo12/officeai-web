@@ -73,9 +73,12 @@ async function loadDirection(){
  add(leadsBox,'p','Elige dónde compartir el diagnóstico gratuito. Se cuentan formularios recibidos por enlace, sin registrar visitas.');
  const channel=add(leadsBox,'select','');channel.setAttribute('aria-label','Canal');
  for(const k of 'instagram facebook linkedin whatsapp recomendacion google'.split(' '))add(channel,'option',k).value=k;
+ const segments={"hosteleria":"Restaurantes y alojamientos","belleza":"Peluquería y estética","taller":"Talleres","clinica":"Clínicas","inmobiliaria":"Inmobiliarias","otro":"Otros servicios"},hooks={"hosteleria":"¿Cuántas consultas sobre mesas y menús respondes cada semana?","belleza":"¿Interrumpes un corte para atender otra petición de cita?","taller":"¿Cuántas veces tienes que pedir los datos del vehículo antes de preparar un presupuesto?","clinica":"¿Cuánto tiempo dedica recepción a resolver dudas de horarios y citas?","inmobiliaria":"¿Cuánto tiempo dedicas a coordinar visitas a viviendas?","otro":"¿Cuánto tiempo dedicas cada semana a responder las mismas consultas?"};
+ const segment=add(leadsBox,'select','');segment.setAttribute('aria-label','Sector de la publicación');
+ add(segment,'option','Todos los sectores').value='';for(const [k,v] of Object.entries(segments))add(segment,'option',v).value=k;
  const copyText=add(leadsBox,'textarea','');copyText.readOnly=true;copyText.rows=5;copyText.style.width='100%';copyText.setAttribute('aria-label','Texto para compartir');
- const renderCopy=()=>{copyText.value='¿Cuánto tiempo dedicas cada semana a responder las mismas consultas? Calcula tus horas y prueba una respuesta para tu negocio. Gratis y sin registro. https://officeai-web.pages.dev/diagnostico?origen='+channel.value};channel.onchange=renderCopy;renderCopy();
- const clip=add(leadsBox,'button','Copiar publicación');clip.type='button';clip.onclick=async()=>{try{await navigator.clipboard.writeText(copyText.value);clip.textContent='Copiado'}catch{copyText.select();clip.textContent='Seleccionado para copiar'}};
+ const renderCopy=()=>{const k=segment.value;copyText.value=(hooks[k]||hooks.otro)+' Calcula tus horas y prueba una respuesta para tu negocio. Gratis y sin registro. https://officeai-web.pages.dev/diagnostico?origen='+channel.value+(k?'&sector='+k:'');clip.textContent='Copiar publicación'};channel.onchange=segment.onchange=renderCopy;
+ const clip=add(leadsBox,'button','Copiar publicación');clip.type='button';renderCopy();clip.onclick=async()=>{try{await navigator.clipboard.writeText(copyText.value);clip.textContent='Copiado'}catch{copyText.select();clip.textContent='Seleccionado para copiar'}};
  const total=d.roles.reduce((n,x)=>n+x.open,0);add(root,'h3',total?'Pendientes · '+total:'Sin casos pendientes');
  if(total>50)add(root,'p','Se muestran los 50 primeros, con las urgencias al principio.');
  for(const item of d.cases){
