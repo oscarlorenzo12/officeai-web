@@ -20,7 +20,8 @@
 <footer><a href="/privacidad">Privacidad</a><a href="/aviso-legal">Aviso legal</a></footer></main>
 <script>
 const ejemplos={"hosteleria":["Restaurantes y alojamientos","¿Tenéis mesa el sábado?","Indícame la hora y cuántas personas sois. El equipo revisará la disponibilidad antes de confirmar."],"belleza":["Peluquería y estética","¿Puedo ir después del trabajo?","¿Qué servicio necesitas y qué tardes te vienen bien? Pasaré tu solicitud al salón."],"taller":["Talleres","¿Cuánto cuesta una revisión?","Dime el modelo y el año del vehículo y qué mantenimiento buscas. El taller preparará una estimación."],"clinica":["Clínicas","¿Puedo pedir cita por la mañana?","Indica dos franjas de mañana. No incluyas información médica. Recepción revisará la agenda."],"inmobiliaria":["Inmobiliarias","¿Podemos visitar el piso?","¿Qué referencia tiene el anuncio y cuándo podríais venir? El equipo comprobará los horarios."],"otro":["Otros servicios","¿Me preparáis un presupuesto?","¿Qué servicio buscas y para qué fecha? El equipo revisará la petición y te responderá."]},el=id=>document.getElementById(id);
-const canal=new URLSearchParams(location.search).get('origen');
+const query=new URLSearchParams(location.search),canal=query.get('origen');
+if(Object.hasOwn(ejemplos,query.get('sector')))el('sector').value=query.get('sector');
 const src='instagram facebook linkedin whatsapp recomendacion google'.split(' ').includes(canal)?canal:'directo';
 function calcular(){
 const a=el('cantidad'),b=el('minutos'),total=a.valueAsNumber*b.valueAsNumber;
