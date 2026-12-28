@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cuánto tiempo dedicas a consultas repetidas? · OfficeAI</title>
+<meta name="description" content="Calcula las horas que dedicas a responder consultas y prueba una respuesta de recepción web para tu sector. Gratis y sin registro.">
+<link rel="canonical" href="https://officeai-web.pages.dev/diagnostico">
+<style>
+*{box-sizing:border-box}body{background:#f1f5fb;color:#142747;margin:0;font:17px/1.5 system-ui}main{max-width:1020px;margin:auto;padding:24px}nav,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#154cc0}nav a:first-child{font-weight:850;font-size:21px;text-decoration:none}h1{font-size:clamp(34px,5vw,56px);line-height:1.07;letter-spacing:-.04em;max-width:760px;margin:36px 0 16px}article{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:22px;overflow:hidden;margin:26px 0;box-shadow:0 12px 40px #15336b12}section{padding:clamp(18px,3vw,34px);min-width:0}section+section{background:#102848;color:white}label{display:block;font-weight:600;margin-bottom:18px}select,input{font:inherit;border:1px solid #aebdd4;background:white;border-radius:9px;color:inherit;width:100%;padding:11px;margin-top:6px}output{display:block;color:#81f1de;font-size:32px;font-weight:750;line-height:1.2}small,footer{font-size:14px}h2{font-size:20px;margin-top:0}blockquote{margin:12px 0;background:#203e63;border-radius:4px 16px 16px;padding:14px}.cta{display:block;text-align:center;padding:13px;border-radius:10px;background:#88f5de;color:#102848;text-decoration:none;font-weight:bold;margin:20px 0 10px}section+section a:not(.cta){color:white}@media(max-width:720px){article{display:block}main{padding:16px}}
+</style></head>
+<body><main><nav><a href="/ventas">OfficeAI</a><a href="/ventas#planes">Ver planes</a></nav>
+<h1>¿Cuánto tiempo dedicas a responder lo mismo?</h1>
+<p>Haz una estimación con tus cifras y prueba una respuesta para tu negocio. Gratis y sin registro.</p>
+<article><section><h2>Una semana en tu negocio</h2>
+<label>Sector<select id="sector"><option value="hosteleria">Restaurantes y alojamientos</option><option value="belleza">Peluquería y estética</option><option value="taller">Talleres</option><option value="clinica">Clínicas</option><option value="inmobiliaria">Inmobiliarias</option><option value="otro">Otros servicios</option></select></label>
+<label>Consultas repetidas por semana<input type="number" min="0" max="100000" required value="40" id="cantidad"></label>
+<label>Minutos por consulta<input type="number" min="0" max="1440" step="0.5" required value="3" id="minutos"></label>
+<label>¿Qué quieres hacer?<select id="objetivo"><option value="web_basico">Recoger consultas en la web</option><option value="web_profesional">Gestionar solicitudes desde un panel</option><option value="servicio_personalizado">Estudiar una integración a medida</option></select></label>
+<small>Las cifras iniciales son un ejemplo. El cálculo se hace en tu dispositivo y las cifras se quedan aquí.</small></section>
+<section><output id="horas" aria-live="polite"></output><small>Tiempo actual de atención, calculado multiplicando consultas por minutos. El ahorro dependerá de cada caso.</small>
+<p id="pregunta"></p><blockquote id="respuesta"></blockquote><small>Ejemplo simulado. Tu equipo decide qué confirmar.</small>
+<p id="plan"></p><a class="cta" id="pedir" href="/ventas?via=diagnostico#launchNotice">Solicitar propuesta sin compromiso</a><a id="demo" href="/assistant-demo">Probar el simulador</a></section></article>
+<footer><a href="/privacidad">Privacidad</a><a href="/aviso-legal">Aviso legal</a></footer></main>
+<script>
+const ejemplos={"hosteleria":["Restaurantes y alojamientos","¿Tenéis mesa el sábado?","Indícame la hora y cuántas personas sois. El equipo revisará la disponibilidad antes de confirmar."],"belleza":["Peluquería y estética","¿Puedo ir después del trabajo?","¿Qué servicio necesitas y qué tardes te vienen bien? Pasaré tu solicitud al salón."],"taller":["Talleres","¿Cuánto cuesta una revisión?","Dime el modelo y el año del vehículo y qué mantenimiento buscas. El taller preparará una estimación."],"clinica":["Clínicas","¿Puedo pedir cita por la mañana?","Indica dos franjas de mañana. No incluyas información médica. Recepción revisará la agenda."],"inmobiliaria":["Inmobiliarias","¿Podemos visitar el piso?","¿Qué referencia tiene el anuncio y cuándo podríais venir? El equipo comprobará los horarios."],"otro":["Otros servicios","¿Me preparáis un presupuesto?","¿Qué servicio buscas y para qué fecha? El equipo revisará la petición y te responderá."]},el=id=>document.getElementById(id);
+const canal=new URLSearchParams(location.search).get('origen');
+const src='instagram facebook linkedin whatsapp recomendacion google'.split(' ').includes(canal)?canal:'directo';
+function calcular(){
+const a=el('cantidad'),b=el('minutos'),total=a.valueAsNumber*b.valueAsNumber;
+el('horas').textContent=a.validity.valid&&b.validity.valid?(total<60?total.toLocaleString('es-ES')+' min':(total/60).toLocaleString('es-ES',{maximumFractionDigits:2})+' h')+' a la semana':'Revisa las dos cifras';
+const sector=el('sector').value,plan=el('objetivo').value;
+const [,pregunta,respuesta]=ejemplos[sector];el('pregunta').textContent='«'+pregunta+'»';el('respuesta').textContent=respuesta;
+el('plan').textContent=plan==='servicio_personalizado'?'A medida · Requiere revisión técnica y presupuesto.':(plan==='web_basico'?'Básico · 49 € de alta y 49 €/mes':'Profesional · 99 € de alta y 99 €/mes')+' antes de impuestos. Primera cuota prorrateada.';
+el('pedir').href='/ventas?'+new URLSearchParams({origen:src,via:'diagnostico',sector,plan})+'#launchNotice';
+el('demo').href='/assistant-demo?'+new URLSearchParams({origen:src,sector,plan});
+}document.addEventListener('input',calcular);calcular();
+</script></body></html>
