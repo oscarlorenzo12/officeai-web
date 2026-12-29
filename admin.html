@@ -63,6 +63,23 @@ async function loadDirection(){
  const stamp=d.pulse?new Date(d.pulse).toLocaleString('es-ES',{timeZone:'Europe/Madrid'}):'sin datos';
  add(root,'p',(stale?'Revisar ejecución':'Última coordinación')+' · '+stamp+' · '+d.changes+' cambios en 24 h',stale?'oaAlert':'muted');
  if(d.issues?.length)add(root,'p','Revisar tareas: '+d.issues.join(', '),'oaAlert');
+ const opportunities=d.opportunities||[];
+ const demand=add(root,'details','');
+ add(demand,'summary','Solicitudes comerciales públicas · '+opportunities.filter(o=>o.status==='open').length+' compatibles · '+opportunities.filter(o=>o.status==='review').length+' por revisar');
+ add(demand,'p','Hasta 25 solicitudes revisadas en los últimos 7 días. Comprueba que aún admiten propuestas en el canal indicado. Los borradores no se envían automáticamente.','muted');
+ for(const o of opportunities){
+  const card=add(demand,'details','');
+  add(card,'summary',(o.status==='open'?'Compatible':'Revisar alcance')+' · '+o.title);
+  add(card,'p',o.need);
+  add(card,'p',o.fit);
+  add(card,'p',o.channel+' · Revisado el '+new Date(o.checked_at).toLocaleDateString('es-ES',{timeZone:'Europe/Madrid'})+(o.deadline?' · Plazo '+o.deadline:''),'muted');
+  if(/^https:\/\//i.test(o.source_url)){
+   const link=add(card,'a','Consultar solicitud original');
+   link.href=o.source_url;link.target='_blank';link.rel='noopener noreferrer';
+  }
+  const label=add(card,'label','Borrador de propuesta');
+  const box=add(label,'textarea','');box.readOnly=true;box.value=o.draft;box.rows=6;box.style.width='100%';
+ }
  const metrics=add(root,'div','','oaStats');
  for(const [name,n] of [['Empresas',d.crm],['Clasificadas',d.analysed],['Suscripciones aptas',d.subscribers],['En cola',d.queue],['Enviadas',d.sent],['Altas pagadas',d.paid]]){
  const el=add(metrics,'div','');add(el,'strong',Number(n).toLocaleString('es-ES',{useGrouping:'always'}));add(el,'span',name)}
